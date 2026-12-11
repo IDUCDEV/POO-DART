@@ -43,10 +43,19 @@ dart --version
 │   │   ├── reto.md
 │   │   └── solucion.dart
 │   └── ... (misma convención para 02-21)
-├── lib/                      # Código importable (soporte para tests de prácticas 06-21)
-│   └── practicas/
-├── test/                     # Tests automatizados (prácticas 06-21)
-│   └── practicas/
+├── proyectos/                # Tier aplicado: proyectos integradores
+│   ├── 01-sistema-biblioteca/
+│   │   ├── enunciado.md
+│   │   ├── rubrica.md
+│   │   ├── starter/
+│   │   └── solucion/
+│   └── ... (06 proyectos progresivos)
+├── lib/                      # Código importable (prácticas + proyectos de referencia)
+│   ├── practicas/
+│   └── proyectos/
+├── test/                     # Tests automatizados (prácticas y proyectos)
+│   ├── practicas/
+│   └── proyectos/
 ├── analysis_options.yaml
 ├── pubspec.yaml
 └── README.md
@@ -97,6 +106,14 @@ Cambia la ruta por el módulo que quieras explorar.
 - `20-testing-y-dobles-de-prueba` — matchers, TDD y fakes/stubs/spies manuales
 - `21-extension-types-seguridad-tipos` — extension types y newtype para tipos de dominio
 
+### Aplicado (proyectos)
+- `01-sistema-biblioteca` — dominio, value objects, estados, repositories y JSON
+- `02-checkout-ecommerce` — `Dinero`, estrategias de descuento, eventos y checkout reactivo
+- `03-kanban-reactivo` — command pattern con undo/redo, streams y persistencia
+- `04-motor-reservas` — rangos de fechas, solapamientos, precios e idempotencia
+- `05-procesador-pedidos` — cola con backpressure, isolates y reportes
+- `06-capstone-guiado` — diseño desde cero con diagramas, ADR e implementación por capas
+
 ## Prácticas
 
 1. Lee el `README.md` del módulo correspondiente en `modules/`.
@@ -108,7 +125,19 @@ Cambia la ruta por el módulo que quieras explorar.
 dart run practicas/06-mixins-y-extensions/solucion.dart
 ```
 
-## Verificación automática (prácticas 06-21)
+## Proyectos aplicados
+
+1. Lee el `enunciado.md` del proyecto en `proyectos/<NN-nombre>/`.
+2. Estudia los diagramas Mermaid y los criterios de aceptación.
+3. Implementa partiendo de `starter/` guiándote por la rúbrica.
+4. Compara con `solucion/` y con la API de referencia en `lib/proyectos/`.
+5. Ejecuta la demo de referencia:
+
+```bash
+dart run proyectos/01-sistema-biblioteca/solucion/biblioteca.dart
+```
+
+## Verificación automática (prácticas 06-21 y proyectos 01-06)
 
 ```bash
 dart pub get
@@ -116,6 +145,7 @@ dart analyze
 dart test
 ```
 
-- `lib/practicas/` contiene código importable usado por los tests.
+- `lib/practicas/` y `lib/proyectos/` contienen código importable usado por los tests.
 - `test/practicas/` valida el comportamiento esperado de los retos 06-21.
+- `test/proyectos/` valida el comportamiento de los proyectos aplicados 01-06.
 - Los módulos/prácticas 01-05 se mantienen como base y no requieren cambios para esta verificación.
