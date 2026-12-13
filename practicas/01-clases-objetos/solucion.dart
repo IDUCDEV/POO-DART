@@ -1,21 +1,37 @@
 // Reto 01 - Clases y objetos
-// Completa la solucion segun practicas/01-clases-objetos/reto.md
+// Solución completa según practicas/01-clases-objetos/reto.md
 
 class Libro {
-  // TODO: define atributos (titulo, autor, paginas, paginasLeidas)
+  final String titulo;
+  final String autor;
+  final int paginas;
+  int paginasLeidas = 0;
 
-  // TODO: define constructor
+  Libro(this.titulo, this.autor, this.paginas);
 
   void describir() {
-    // TODO: imprime la descripcion del libro
+    print('"$titulo", de $autor — $paginasLeidas/$paginas páginas leídas.');
   }
 
   void leer(int cantidad) {
-    // TODO: incrementa paginas leidas sin superar el total
+    if (cantidad <= 0) {
+      throw ArgumentError.value(cantidad, 'cantidad', 'Debe ser mayor que 0');
+    }
+    if (paginasLeidas + cantidad > paginas) {
+      throw StateError('No puedes leer más páginas de las que tiene el libro');
+    }
+    paginasLeidas += cantidad;
   }
 }
 
 void main() {
-  // TODO: crea al menos 2 objetos Libro y demuestra su estado independiente
-  print('Reto 01: implementa tu solucion en este archivo.');
+  final libro1 = Libro('Si yo muero mañana', 'Stephen King', 1500);
+  final libro2 = Libro('Cien años de soledad', 'Gabriel García Márquez', 500);
+
+  // Cada objeto mantiene su propio estado.
+  libro1.leer(24);
+  libro2.leer(140);
+
+  libro1.describir(); // 24/1500
+  libro2.describir(); // 140/500
 }
