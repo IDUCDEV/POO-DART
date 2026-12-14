@@ -37,19 +37,20 @@ dart --version
 │   ├── 18-isolates-concurrencia/
 │   ├── 19-serializacion-json/
 │   ├── 20-testing-y-dobles-de-prueba/
-│   └── 21-extension-types-seguridad-tipos/
+│   ├── 21-extension-types-seguridad-tipos/
+│   └── ... (22-25: ruta extendida)
 ├── practicas/                # Retos por módulo (enunciado + solución de referencia)
 │   ├── 01-clases-objetos/
 │   │   ├── reto.md
 │   │   └── solucion.dart
-│   └── ... (misma convención para 02-21)
+│   └── ... (misma convención para 02-25)
 ├── proyectos/                # Tier aplicado: proyectos integradores
 │   ├── 01-sistema-biblioteca/
 │   │   ├── enunciado.md
 │   │   ├── rubrica.md
 │   │   ├── starter/
 │   │   └── solucion/
-│   └── ... (06 proyectos progresivos)
+│   └── ... (06 proyectos base + 07-10 extendidos)
 ├── lib/                      # Código importable (prácticas + proyectos de referencia)
 │   ├── practicas/
 │   └── proyectos/
@@ -78,6 +79,21 @@ dart run modules/01-clases-objetos/ejemplo.dart
 Cambia la ruta por el módulo que quieras explorar.
 
 ## Ruta de aprendizaje
+
+### Ruta recomendada si empiezas desde cero
+
+1. **Módulos 01-05** — fundamentos: clases, encapsulamiento, herencia, polimorfismo y abstracción.
+2. **Prácticas 01-05** — haz primero tu intento y después compara con `solucion.dart`.
+3. **Módulos 06-13** — mixins, `sealed`, generics, SOLID, patrones, records, null safety y async.
+4. **Practicas 06-13** — mixins, `sealed`, generics, SOLID, patrones, records, null safety y async.
+5. **Proyectos 01-03** — integración de la base.
+6. **Módulos 14-21** — value objects, operadores, genéricos avanzados, streams, isolates, JSON, testing y extension types.
+7. **Practicas 14-21** — value objects, operadores, genéricos avanzados, streams, isolates, JSON, testing y extension types.
+8. **Proyectos 04-06** — integración avanzada.
+9. **Módulos 22-25 y sus prácticas** — arquitectura, puertos, `Result` y patrones. Ver [`docs/RUTA-EXTENDIDA.md`](docs/RUTA-EXTENDIDA.md).
+10. **Proyectos 07-10** — el tier aplicado final. Ver [`docs/PROYECTOS-EXTENDIDOS.md`](docs/PROYECTOS-EXTENDIDOS.md).
+
+Si ya dominas los fundamentos, puedes empezar directamente en el paso 3.
 
 ### Fundamentos (01-05)
 - `01-clases-objetos`
@@ -114,11 +130,13 @@ Cambia la ruta por el módulo que quieras explorar.
 - `05-procesador-pedidos` — cola con backpressure, isolates y reportes
 - `06-capstone-guiado` — diseño desde cero con diagramas, ADR e implementación por capas
 
+Los proyectos `07-10` se detallan en [`docs/PROYECTOS-EXTENDIDOS.md`](docs/PROYECTOS-EXTENDIDOS.md).
+
 ## Prácticas
 
 1. Lee el `README.md` del módulo correspondiente en `modules/`.
 2. Abre el enunciado en `practicas/<NN-tema>/reto.md`.
-3. Revisa/ejecuta la solución de referencia en `practicas/<NN-tema>/solucion.dart` (las prácticas 06-21 incluyen solución de referencia completa y verificable).
+3. Revisa/ejecuta la solución de referencia en `practicas/<NN-tema>/solucion.dart` (las prácticas 06-25 incluyen solución de referencia completa y verificable).
 4. Ejecuta tu solución o la referencia:
 
 ```bash
@@ -137,7 +155,7 @@ dart run practicas/06-mixins-y-extensions/solucion.dart
 dart run proyectos/01-sistema-biblioteca/solucion/biblioteca.dart
 ```
 
-## Verificación automática (prácticas 06-21 y proyectos 01-06)
+## Verificación automática (prácticas 06-25 y proyectos 01-10)
 
 ```bash
 dart pub get
@@ -146,6 +164,6 @@ dart test
 ```
 
 - `lib/practicas/` y `lib/proyectos/` contienen código importable usado por los tests.
-- `test/practicas/` valida el comportamiento esperado de los retos 06-21.
-- `test/proyectos/` valida el comportamiento de los proyectos aplicados 01-06.
+- `test/practicas/` valida el comportamiento esperado de los retos 06-25.
+- `test/proyectos/` valida el comportamiento de los proyectos aplicados 01-10.
 - Los módulos/prácticas 01-05 se mantienen como base y no requieren cambios para esta verificación.
