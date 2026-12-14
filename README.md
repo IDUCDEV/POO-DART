@@ -85,10 +85,10 @@ Cambia la ruta por el módulo que quieras explorar.
 1. **Módulos 01-05** — fundamentos: clases, encapsulamiento, herencia, polimorfismo y abstracción.
 2. **Prácticas 01-05** — haz primero tu intento y después compara con `solucion.dart`.
 3. **Módulos 06-13** — mixins, `sealed`, generics, SOLID, patrones, records, null safety y async.
-4. **Practicas 06-13** — mixins, `sealed`, generics, SOLID, patrones, records, null safety y async.
+4. **Prácticas 06-13** — resuelve cada reto antes de mirar `solucion.dart`.
 5. **Proyectos 01-03** — integración de la base.
 6. **Módulos 14-21** — value objects, operadores, genéricos avanzados, streams, isolates, JSON, testing y extension types.
-7. **Practicas 14-21** — value objects, operadores, genéricos avanzados, streams, isolates, JSON, testing y extension types.
+7. **Prácticas 14-21** — aplica cada concepto con su reto antes de pasar a los proyectos.
 8. **Proyectos 04-06** — integración avanzada.
 9. **Módulos 22-25 y sus prácticas** — arquitectura, puertos, `Result` y patrones. Ver [`docs/RUTA-EXTENDIDA.md`](docs/RUTA-EXTENDIDA.md).
 10. **Proyectos 07-10** — el tier aplicado final. Ver [`docs/PROYECTOS-EXTENDIDOS.md`](docs/PROYECTOS-EXTENDIDOS.md).
@@ -137,7 +137,13 @@ Los proyectos `07-10` se detallan en [`docs/PROYECTOS-EXTENDIDOS.md`](docs/PROYE
 1. Lee el `README.md` del módulo correspondiente en `modules/`.
 2. Abre el enunciado en `practicas/<NN-tema>/reto.md`.
 3. Revisa/ejecuta la solución de referencia en `practicas/<NN-tema>/solucion.dart` (las prácticas 06-25 incluyen solución de referencia completa y verificable).
-4. Ejecuta tu solución o la referencia:
+4. En las prácticas 22-25, implementa tu solución en `entrega.dart` y valídala con el verificador:
+
+```bash
+dart run practicas/22-inyeccion-dependencias-composicion/verificar_entrega.dart
+```
+
+5. Ejecuta tu solución o la referencia:
 
 ```bash
 dart run practicas/06-mixins-y-extensions/solucion.dart
@@ -149,7 +155,8 @@ dart run practicas/06-mixins-y-extensions/solucion.dart
 2. Estudia los diagramas Mermaid y los criterios de aceptación.
 3. Implementa partiendo de `starter/` guiándote por la rúbrica.
 4. Compara con `solucion/` y con la API de referencia en `lib/proyectos/`.
-5. Ejecuta la demo de referencia:
+5. En los proyectos 07, 08 y 10, valida tu starter con `dart run proyectos/<NN-nombre>/starter/verificar_starter.dart`. El proyecto 09 se valida con el test de contrato.
+6. Ejecuta la demo de referencia:
 
 ```bash
 dart run proyectos/01-sistema-biblioteca/solucion/biblioteca.dart
@@ -167,3 +174,17 @@ dart test
 - `test/practicas/` valida el comportamiento esperado de los retos 06-25.
 - `test/proyectos/` valida el comportamiento de los proyectos aplicados 01-10.
 - Los módulos/prácticas 01-05 se mantienen como base y no requieren cambios para esta verificación.
+
+### Verificadores fuera de `dart test`
+
+Los starters y entregas se validan con scripts que devuelven código de salida 0/1:
+
+```bash
+dart run practicas/22-inyeccion-dependencias-composicion/verificar_entrega.dart
+dart run proyectos/07-servicio-suscripciones/starter/verificar_starter.dart
+```
+
+- `practicas/22-25/verificar_entrega.dart` comprueba `entrega.dart`.
+- `proyectos/07,08,10/starter/verificar_starter.dart` comprueba el starter del estudiante.
+- El proyecto 09 no tiene verificador: se valida con el test de contrato.
+- Estos scripts no forman parte de `dart test`; se ejecutan a mano cuando quieras comprobar tu entrega.
