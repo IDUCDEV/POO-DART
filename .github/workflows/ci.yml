@@ -1,0 +1,29 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+
+      - name: Instalar dependencias
+        run: dart pub get
+
+      - name: Formato del tier 22-25
+        run: |
+          files=$(find modules/2[2-5]-* practicas/2[2-5]-* -name '*.dart')
+          files="$files $(find lib/practicas -maxdepth 1 -name 'solucion_2[2-5]_*.dart')"
+          files="$files $(find test/practicas -maxdepth 1 -name 'reto_2[2-5]_*.dart')"
+          dart format --output=none --set-exit-if-changed $files
+
+      - name: Análisis estático
+        run: dart analyze
+
+      - name: Tests
+        run: dart test

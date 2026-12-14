@@ -1,0 +1,12 @@
+# Entorno de Dart y artefactos de build
+.dart_tool/
+build/
+coverage/
+
+# Editores
+*.iml
+.idea/
+.vscode/
+
+# Sistema
+.DS_Store
