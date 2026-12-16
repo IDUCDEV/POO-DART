@@ -2,30 +2,51 @@
 // Completa la solucion segun practicas/03-herencia/reto.md
 
 class Vehiculo {
-  // TODO: atributos comunes y constructor
-
+  String marca;
+  double precio;
+  Vehiculo(this.marca, this.precio);
   void describir() {
-    // TODO: descripcion base
+    print('El vehiculo es de marca $marca y su precio es: $precio');
   }
 }
 
 class Auto extends Vehiculo {
-  // TODO: atributo propio y constructor con super
-
+  // atributo propio y constructor con super.
+  double velocidad;
+  Auto(this.velocidad, String marca, double precio) : super(marca, precio);
   void tocarBocina() {
-    // TODO: comportamiento propio
+    // Comportamiento propio
+    print("tocando bocinas");
   }
 }
 
 class Bicicleta extends Vehiculo {
-  // TODO: atributo propio y constructor con super
+  // atributo propio y constructor con super
+  String propietario;
+  Bicicleta(this.propietario, String marca, double precio)
+      : super(marca, precio);
 
   void pedalear() {
-    // TODO: comportamiento propio
+    // comportamiento propio
+    print("estoy dedaleando");
+  }
+
+  @override
+  void describir() {
+    //implement describir
+    super.describir();
+    print("la bicicleta tiene su propio metodo para describir");
   }
 }
 
 void main() {
-  // TODO: crea instancias y usa metodos heredados/propios
+  // crea instancias y usa metodos heredados/propios
+  final padreCarro = Vehiculo("chevette", 30000);
+  final bicycle = Bicicleta("propietario", "Toyota", 24.5);
+  final coche = Auto(10000, "mvb", 200.00);
+
+  padreCarro.describir();
+  bicycle.describir();
+  coche.tocarBocina();
   print('Reto 03: implementa tu solucion en este archivo.');
 }
