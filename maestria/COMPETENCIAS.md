@@ -12,7 +12,7 @@ Esta matriz define qué significa dominar cada tema de la ruta 01-25 y de los pr
 | N4 | Decidir | ¿Elijo entre alternativas y justifico la consecuencia? |
 | N5 | Transferir | ¿Aplico la idea en otro contexto sin copiar la solución? |
 
-El orden N1 → N5 va de menor a mayor autonomía y se mantiene en todas las filas. La evidencia de N1 y N2 ya existe en el repositorio, la de N3 se apoya en los ocho casos de `maestria/deteccion/` y la de N4 en los tres ejercicios de `maestria/ambiguedad/`. La de N5 sigue reservada a `maestria-flutter`. Además, el eje de IA registra detección y decisión sobre restricciones para generación de código, sin sustituir las evidencias N1-N5. Mientras un verificador no exista, `maestria/progreso.dart` marca la evidencia como **pendiente**, no como fallo; un verificador presente que no supera su criterio cuenta como **no superada**.
+El orden N1 → N5 va de menor a mayor autonomía y se mantiene en todas las filas. La evidencia de N1 y N2 ya existe en el repositorio, la de N3 se apoya en los ocho casos de `maestria/deteccion/` y la de N4 en los tres ejercicios de `maestria/ambiguedad/`. La de N5 sigue reservada a `maestria-flutter`. Además, los ejes de IA y de modelado registran detección y decisión sobre restricciones de generación y sobre producción de diagramas, sin sustituir las evidencias N1-N5. Mientras un verificador no exista, `maestria/progreso.dart` marca la evidencia como **pendiente**, no como fallo; un verificador presente que no supera su criterio cuenta como **no superada**.
 
 ## Matriz
 
@@ -47,6 +47,17 @@ El eje IA no sustituye a los niveles N1-N5: añade una comprobación de detecci�
 | `02-reloj-oculto` | C17 | Identifica la invariante temporal del resultado observado. *(kata 02: `maestria/ia/katas/02-reloj-oculto/verificar.dart`)* | Justifica la alternativa descartada y cuándo no aplicar la regla. *(kata 02: `maestria/ia/katas/02-reloj-oculto/verificar.dart`)* |
 | `03-valor-constructor-publico` | C12 | Detecta qué invariante del value object se incumple. *(kata 03: `maestria/ia/katas/03-valor-constructor-publico/verificar.dart`)* | Decide la frontera de validación y describe su consecuencia. *(kata 03: `maestria/ia/katas/03-valor-constructor-publico/verificar.dart`)* |
 | `04-decision-incompleta` | C09 | Detecta la variante que queda sin respuesta. *(kata 04: `maestria/ia/katas/04-decision-incompleta/verificar.dart`)* | Justifica la decisión exhaustiva frente al campo opcional. *(kata 04: `maestria/ia/katas/04-decision-incompleta/verificar.dart`)* |
+
+## Modelado desde requisitos
+
+El eje de modelado tampoco sustituye a N1-N5: registra la producción de un modelo verificable con trazabilidad hasta el API y el test. Cada ejercicio se registra con un verificador que cubre N3 y N4 de la competencia vinculada.
+
+| Ejercicio | Competencia | N3 — Detectar | N4 — Decidir |
+|---|---|---|---|
+| `01-clases-suscripcion` | C01 | Declara los tipos y relaciones que satisfacen los requisitos. *(ejercicio 01: `maestria/modelado/ejercicios/01-clases-suscripcion/verificar.dart`)* | Completa la trazabilidad hasta el símbolo del API y el test. *(ejercicio 01: `maestria/modelado/ejercicios/01-clases-suscripcion/verificar.dart`)* |
+| `02-secuencia-suscripcion` | C17 | Declara los mensajes del flujo de alta y sus ramas. *(ejercicio 02: `maestria/modelado/ejercicios/02-secuencia-suscripcion/verificar.dart`)* | Vincula cada mensaje al colaborador y al test del proyecto. *(ejercicio 02: `maestria/modelado/ejercicios/02-secuencia-suscripcion/verificar.dart`)* |
+| `03-estados-suscripcion` | C09 | Detecta los estados y transiciones del ciclo de vida. *(ejercicio 03: `maestria/modelado/ejercicios/03-estados-suscripcion/verificar.dart`)* | Decide qué transiciones son explícitas y cómo se trazan al API. *(ejercicio 03: `maestria/modelado/ejercicios/03-estados-suscripcion/verificar.dart`)* |
+| `04-flujo-arquitectura` | C18 | Detecta la dirección incorrecta de dependencias en el flujo. *(ejercicio 04: `maestria/modelado/ejercicios/04-flujo-arquitectura/verificar.dart`)* | Decide un flujo que respete la regla y lo vincula al fitness test. *(ejercicio 04: `maestria/modelado/ejercicios/04-flujo-arquitectura/verificar.dart`)* |
 
 ## Cobertura de la ruta
 
@@ -97,7 +108,8 @@ Cada tema de `docs/RUTA-EXTENDIDA.md` y de `docs/PROYECTOS-EXTENDIDOS.md`, y cad
 - **Caso de detección**: verificador propio en `maestria/deteccion/casos/`; exige respuesta completa y parche corregido.
 - **Decisión**: verificador propio en `maestria/ambiguedad/`; exige tres preguntas, un ADR con tres apartados y el nuevo comportamiento sin romper el contrato del proyecto anclado.
 - **Restricciones con IA**: verificador propio en `maestria/ia/katas/`; exige contrato con cuatro apartados, identificación de la invariante y checklist de decisión, sin editar el código generado. Se informa en una sección separada del eje N1-N5.
-- **Transferencia**: ruta reservada para un cambio posterior del tier. Un verificador ausente se informa como pendiente; un verificador presente que devuelve otro código de salida cuenta como evidencia no superada.
+- **Modelado**: verificador propio en `maestria/modelado/ejercicios/`; exige diagrama Mermaid, elementos del manifiesto, símbolos presentes en el API y trazabilidad sin celdas vacías. Se informa en una sección separada del eje N1-N5.
+- **Transferencia**: verificador propio en `maestria/flutter/verificar.dart`; exige tres estados observables, mensaje del fallo y repositorio inyectado sin imports de E/S. Si falta Flutter SDK se informa como pendiente; un verificador presente que devuelve otro código de salida cuenta como evidencia no superada.
 
 Para ver el estado actual:
 

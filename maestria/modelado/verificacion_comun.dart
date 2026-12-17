@@ -141,8 +141,8 @@ class VerificacionModelo {
   }
 
   /// Lee el API de referencia o informa de su ausencia.
-  String leerApi(String raiz, String ruta) {
-    final File archivo = File('$raiz${Platform.pathSeparator}$ruta');
+  String leerApi(Uri base, String ruta) {
+    final File archivo = File.fromUri(base.resolve(ruta));
     anadir('API: archivo presente', archivo.existsSync());
     return archivo.existsSync() ? archivo.readAsStringSync() : '';
   }
@@ -169,10 +169,8 @@ class VerificacionModelo {
       if (!linea.trim().startsWith('|')) {
         continue;
       }
-      final List<String> celdas = linea
-          .split('|')
-          .map((String celda) => celda.trim())
-          .toList();
+      final List<String> celdas =
+          linea.split('|').map((String celda) => celda.trim()).toList();
       if (celdas.length < 6 || celdas[1] != requisito) {
         continue;
       }

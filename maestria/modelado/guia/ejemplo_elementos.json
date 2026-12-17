@@ -1,0 +1,9 @@
+{
+  "clases": ["C1"],
+  "relaciones": ["C1 --> C2"],
+  "mensajes": [],
+  "estados": [],
+  "flechas_prohibidas": [],
+  "api": "lib/proyectos/ejemplo.dart",
+  "requisitos": ["R01"]
+}

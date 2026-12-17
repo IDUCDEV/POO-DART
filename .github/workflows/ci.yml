@@ -27,3 +27,24 @@ jobs:
 
       - name: Tests
         run: dart test
+
+  verify-flutter:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: maestria/flutter
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Resolver dependencias
+        run: flutter pub get
+
+      - name: Análisis Flutter
+        run: flutter analyze
+
+      - name: Tests de widget
+        run: flutter test

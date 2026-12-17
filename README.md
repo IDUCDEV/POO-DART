@@ -6,11 +6,14 @@ No es una app/CLI interactiva: es una colección de módulos con ejemplos ejecut
 ## Prerrequisito
 
 - [Dart SDK](https://dart.dev/get-dart) instalado (>= 3.3.0).
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) **opcional**: solo para el último paso, `maestria/flutter/`.
 
 Verifica la instalación:
 
 ```bash
 dart --version
+# Solo si vas a trabajar en el paso 16:
+flutter --version
 ```
 
 ## Estructura
@@ -57,6 +60,18 @@ dart --version
 ├── test/                     # Tests automatizados (prácticas y proyectos)
 │   ├── practicas/
 │   └── proyectos/
+├── maestria/                 # Tier de maestría: detección, decisión, IA, modelado y transferencia
+│   ├── COMPETENCIAS.md
+│   ├── evidencia.json
+│   ├── progreso.dart
+│   ├── deteccion/
+│   ├── ambiguedad/
+│   ├── ia/
+│   ├── modelado/
+│   ├── flutter/              # Paquete anidado; se prueba con flutter test
+│   └── _referencia/          # Soluciones aisladas: no leer antes de resolver
+├── docs/                     # Guías: ruta extendida, proyectos extendidos y maestría
+├── openspec/                 # Specs e historial de cambios (opcional para estudiar)
 ├── analysis_options.yaml
 ├── pubspec.yaml
 └── README.md
@@ -67,6 +82,7 @@ dart --version
 - Directorios numerados con prefijo de dos dígitos + nombre en `kebab-case`: `NN-tema`.
 - El mismo identificador se usa en `modules/` y en `practicas/` para vincular cada reto con su módulo.
 - Módulo mínimo: `README.md` (explicación + diagrama ASCII/Mermaid) y `ejemplo.dart`.
+- En `maestria/`, casos, katas y ejercicios mantienen el prefijo `NN-nombre`; las soluciones viven aisladas en `maestria/_referencia/`.
 
 ## Cómo ejecutar un ejemplo
 
@@ -92,8 +108,16 @@ Cambia la ruta por el módulo que quieras explorar.
 8. **Proyectos 04-06** — integración avanzada.
 9. **Módulos 22-25 y sus prácticas** — arquitectura, puertos, `Result` y patrones. Ver [`docs/RUTA-EXTENDIDA.md`](docs/RUTA-EXTENDIDA.md).
 10. **Proyectos 07-10** — el tier aplicado final. Ver [`docs/PROYECTOS-EXTENDIDOS.md`](docs/PROYECTOS-EXTENDIDOS.md).
+11. **Mide tu nivel** — abre `maestria/COMPETENCIAS.md` y ejecuta `dart run maestria/progreso.dart`.
+12. **Detección (N3)** — ocho casos en `maestria/deteccion/`.
+13. **Decisión (N4)** — tres ejercicios en `maestria/ambiguedad/`.
+14. **Restricciones con IA** — cuatro katas en `maestria/ia/`; es un eje aparte, no sustituye N1-N5.
+15. **Modelado desde requisitos** — cuatro diagramas en `maestria/modelado/`; también es un eje aparte.
+16. **Transferencia a Flutter (N5)** — `maestria/flutter/`; requiere Flutter SDK y es el único paso opcional.
 
-Si ya dominas los fundamentos, puedes empezar directamente en el paso 3.
+Si ya dominas los fundamentos, puedes empezar directamente en el paso 3. Si ya terminaste los proyectos, empieza en el 11.
+
+Con solo Dart SDK la ruta termina en el paso 15; el 16 es opcional. La guía completa de este tier está en [`docs/MAESTRIA.md`](docs/MAESTRIA.md).
 
 ### Fundamentos (01-05)
 - `01-clases-objetos`
@@ -162,6 +186,15 @@ dart run practicas/06-mixins-y-extensions/solucion.dart
 dart run proyectos/01-sistema-biblioteca/solucion/biblioteca.dart
 ```
 
+## Tier de maestría
+
+Esta parte responde a «¿qué dominio de verdad tengo?»: mide comportamientos observables con la matriz N1-N5 y dos ejes adicionales, IA y modelado. No sustituye a los módulos ni a los proyectos: se apoya en ellos. Las pistas son escalonadas y las soluciones están aisladas en `maestria/_referencia/`; los verificadores no las leen. Guía completa: [`docs/MAESTRIA.md`](docs/MAESTRIA.md).
+
+```bash
+dart run maestria/progreso.dart
+dart run maestria/progreso.dart --validar
+```
+
 ## Verificación automática (prácticas 06-25 y proyectos 01-10)
 
 ```bash
@@ -174,6 +207,7 @@ dart test
 - `test/practicas/` valida el comportamiento esperado de los retos 06-25.
 - `test/proyectos/` valida el comportamiento de los proyectos aplicados 01-10.
 - Los módulos/prácticas 01-05 se mantienen como base y no requieren cambios para esta verificación.
+- El tier de maestría no entra en `dart test`: tiene verificadores propios que se ejecutan a mano.
 
 ### Verificadores fuera de `dart test`
 
@@ -182,9 +216,16 @@ Los starters y entregas se validan con scripts que devuelven código de salida 0
 ```bash
 dart run practicas/22-inyeccion-dependencias-composicion/verificar_entrega.dart
 dart run proyectos/07-servicio-suscripciones/starter/verificar_starter.dart
+dart run maestria/deteccion/verificar.dart
+dart run maestria/ambiguedad/verificar.dart
+dart run maestria/modelado/verificar_guia.dart
+dart run maestria/ia/verificar_checklist.dart
+dart run maestria/flutter/verificar.dart
 ```
 
 - `practicas/22-25/verificar_entrega.dart` comprueba `entrega.dart`.
 - `proyectos/07,08,10/starter/verificar_starter.dart` comprueba el starter del estudiante.
 - El proyecto 09 no tiene verificador: se valida con el test de contrato.
+- Los verificadores de `maestria/` comprueban detección, decisión, modelado, IA y transferencia; devuelven 0/1 y no muestran la solución.
+- `maestria/flutter/verificar.dart` se lanza desde la raíz, pero `flutter analyze` y `flutter test` se ejecutan dentro de `maestria/flutter/`. `dart test` en la raíz no descubre los tests de ese paquete anidado.
 - Estos scripts no forman parte de `dart test`; se ejecutan a mano cuando quieras comprobar tu entrega.

@@ -1,0 +1,17 @@
+name: maestria_flutter
+description: Puente de maestría de POO y Dart a widgets de Flutter.
+publish_to: none
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

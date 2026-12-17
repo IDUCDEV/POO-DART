@@ -4,7 +4,7 @@ import '../../verificacion_comun.dart';
 
 void main() {
   final Uri base = Platform.script.resolve('./');
-  final String raiz = Directory.fromUri(base.resolve('../../')).path;
+  final Uri raiz = base.resolve('../../../../');
   final VerificacionModelo verificacion =
       VerificacionModelo('Modelado 01 — diagrama de clases');
   final ManifiestoModelo manifiesto =

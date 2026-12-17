@@ -8,7 +8,7 @@ Lee `proyectos/07-servicio-suscripciones/enunciado.md`: el ejemplo muestra el or
 
 ## Pista 2
 
-Los mensajes esperados se llaman `alta`, `cobrar`, `guardar` y `enviar`. El rechazo se modela con una rama `alt`.
+Los mensajes esperados son `alta`, `cobrar`, `guardar` y `enviar`, sin prefijo. El rechazo se modela con una rama `alt`.
 
 ## Pista 3
 

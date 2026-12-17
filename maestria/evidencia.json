@@ -112,6 +112,11 @@
     {"competencia": "C15", "eje": "IA", "niveles": ["N3", "N4"], "verificador": "dart run maestria/ia/katas/01-dependencia-infraestructura/verificar.dart", "criterio": "Kata 01: el contrato declara límites de dependencia y la revisión nombra la invariante de frontera."},
     {"competencia": "C17", "eje": "IA", "niveles": ["N3", "N4"], "verificador": "dart run maestria/ia/katas/02-reloj-oculto/verificar.dart", "criterio": "Kata 02: el contrato fija la invariante temporal y la revisión identifica el criterio."},
     {"competencia": "C12", "eje": "IA", "niveles": ["N3", "N4"], "verificador": "dart run maestria/ia/katas/03-valor-constructor-publico/verificar.dart", "criterio": "Kata 03: el contrato declara la invariante del value object y el checklist registra la decisión."},
-    {"competencia": "C09", "eje": "IA", "niveles": ["N3", "N4"], "verificador": "dart run maestria/ia/katas/04-decision-incompleta/verificar.dart", "criterio": "Kata 04: el contrato exige cobertura de variantes y la revisión nombra el criterio."}
+    {"competencia": "C09", "eje": "IA", "niveles": ["N3", "N4"], "verificador": "dart run maestria/ia/katas/04-decision-incompleta/verificar.dart", "criterio": "Kata 04: el contrato exige cobertura de variantes y la revisión nombra el criterio."},
+
+    {"competencia": "C01", "eje": "MODELADO", "niveles": ["N3", "N4"], "verificador": "dart run maestria/modelado/ejercicios/01-clases-suscripcion/verificar.dart", "criterio": "Ejercicio 01: el diagrama de clases declara los tipos y relaciones, con trazabilidad completa."},
+    {"competencia": "C17", "eje": "MODELADO", "niveles": ["N3", "N4"], "verificador": "dart run maestria/modelado/ejercicios/02-secuencia-suscripcion/verificar.dart", "criterio": "Ejercicio 02: la secuencia declara mensajes y ambas ramas, con trazabilidad completa."},
+    {"competencia": "C09", "eje": "MODELADO", "niveles": ["N3", "N4"], "verificador": "dart run maestria/modelado/ejercicios/03-estados-suscripcion/verificar.dart", "criterio": "Ejercicio 03: el diagrama de estados declara estados y transiciones, con trazabilidad completa."},
+    {"competencia": "C18", "eje": "MODELADO", "niveles": ["N3", "N4"], "verificador": "dart run maestria/modelado/ejercicios/04-flujo-arquitectura/verificar.dart", "criterio": "Ejercicio 04: el flujo respeta la dirección de dependencias y declara trazabilidad completa."}
   ]
 }

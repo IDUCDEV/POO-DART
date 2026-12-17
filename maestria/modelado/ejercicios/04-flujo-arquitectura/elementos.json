@@ -1,0 +1,9 @@
+{
+  "clases": ["RepositorioGastos"],
+  "relaciones": [],
+  "mensajes": [],
+  "estados": [],
+  "flechas_prohibidas": ["Dominio --> Infraestructura", "D --> I", "Dominio -.-> Infraestructura"],
+  "api": "lib/proyectos/capstone_arquitectura/application/ports.dart",
+  "requisitos": ["R01", "R02"]
+}

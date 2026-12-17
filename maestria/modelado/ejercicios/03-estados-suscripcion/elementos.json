@@ -1,5 +1,5 @@
 {
-  "clases": ["Suscripcion", "EstadoSuscripcion"],
+  "clases": [],
   "relaciones": [],
   "mensajes": [],
   "estados": ["activa", "vencida", "cancelada", "activa --> vencida: marcarVencida", "activa --> cancelada: cancelar"],

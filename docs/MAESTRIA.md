@@ -12,7 +12,7 @@ Desde la raíz del repositorio:
 dart run maestria/progreso.dart
 ```
 
-El comando lee `maestria/evidencia.json`, ejecuta los verificadores disponibles e imprime una fila por competencia con el nivel alcanzado y la siguiente evidencia. N1 y N2 se apoyan en demos y tests del repositorio; N3 se apoya en los casos de detección y N4 en los ejercicios de ambigüedad. N5 sigue reservado a un cambio posterior y aparece como **pendiente** mientras su verificador no exista. Después del informe principal aparece una sección aparte con el eje de restricciones con IA, que registra detección y decisión sin sustituir a N1-N5.
+El comando lee `maestria/evidencia.json`, ejecuta los verificadores disponibles e imprime una fila por competencia con el nivel alcanzado y la siguiente evidencia. N1 y N2 se apoyan en demos y tests del repositorio; N3 se apoya en los casos de detección, N4 en los ejercicios de ambigüedad y N5 en el puente Flutter. Si el SDK de Flutter no está en `PATH`, la transferencia aparece como **pendiente** y el resto del informe sigue funcionando con solo Dart. Después del informe principal aparecen dos secciones aparte: el eje de restricciones con IA y el eje de modelado. Ambos registran detección y decisión sin sustituir a N1-N5.
 
 Un verificador que no supera su criterio se marca como «no superada». El informe no muestra la salida de los verificadores ni fragmentos de implementaciones de referencia.
 
@@ -53,7 +53,7 @@ dart test
 1. Abre `maestria/COMPETENCIAS.md` y elige una fila.
 2. Ejecuta `dart run maestria/progreso.dart` para ver qué nivel tienes ya demostrado.
 3. Mira la celda del siguiente nivel: describe la acción que debes realizar y el artefacto que la demuestra.
-4. Cuando los verificadores de decisión y transferencia estén disponibles, sus comandos se documentarán aquí y el informe dejará de marcarlos como pendientes.
+4. Los verificadores de decisión y transferencia ya están disponibles: sus comandos se documentan en las secciones siguientes y el informe deja de marcarlos como pendientes cuando se superan.
 
 La matriz no puntúa horas ni lecturas: solo artefactos verificables.
 
@@ -214,3 +214,60 @@ El primer comando verifica la plantilla de checklist; los demás muestran el def
 ### Rúbrica breve del checklist
 
 La **decisión** nombra la restricción y el mecanismo que la hace cumplir. La **alternativa descartada** nombra una opción plausible y por qué no basta. La **consecuencia** dice qué comportamiento cambia al aplicarla. **Cuándo no aplicar** delimita el contexto en que la regla sería dañina o innecesaria. El verificador comprueba presencia, no calidad: si falta un apartado, nombra ese apartado y no propone contenido.
+
+## Modelado desde requisitos
+
+Este eje entrena la producción de diagramas: recibes requisitos y entregas un modelo Mermaid verificable. La guía de `maestria/modelado/guia/README.md` indica cuándo conviene cada tipo y enlaza diagramas reales de `modules/` y `proyectos/`. La convención de `maestria/modelado/guia/convencion.md` fija los identificadores `Rnn` (requisito), `Enn` (elemento), `Snn` (símbolo del API) y `Tnn` (test), y la forma de `elementos.json`.
+
+Cada ejercicio de `maestria/modelado/ejercicios/` contiene `requisitos.md`, `diagrama.md` sin resolver, `elementos.json`, `trazabilidad.md`, `pistas.md` y `verificar.dart`. El flujo es:
+
+1. Lee los requisitos y elige el tipo de diagrama con la guía.
+2. Escribe el bloque Mermaid en `diagrama.md` usando la forma canónica de la guía.
+3. Completa `trazabilidad.md` con una fila por requisito: `Rnn → Enn → Snn → Tnn`, sin celdas vacías.
+4. Ejecuta el verificador. No edites el API ni los tests del repositorio: el verificador contrasta los símbolos con el archivo Dart declarado en `elementos.json`.
+
+| Ejercicio | Tipo | Dominio anclado |
+|---|---|---|
+| `01-clases-suscripcion` | `classDiagram` | `lib/proyectos/suscripciones.dart` |
+| `02-secuencia-suscripcion` | `sequenceDiagram` | `proyectos/07-servicio-suscripciones` |
+| `03-estados-suscripcion` | `stateDiagram-v2` | `lib/proyectos/suscripciones.dart` |
+| `04-flujo-arquitectura` | `flowchart` | `proyectos/10-capstone-arquitectura` |
+
+El ejercicio 04 declara la flecha prohibida `Dominio --> Infraestructura`: aunque la dibujes como «prohibida», el verificador la detecta y falla. Las pistas son escalonadas y el modelo de referencia vive aislado en `maestria/_referencia/modelado/`: ningún verificador lo lee y su salida solo nombra elementos presentes, ausentes y fallos de trazabilidad.
+
+### Comandos
+
+```bash
+dart run maestria/modelado/verificar_guia.dart
+dart run maestria/modelado/ejercicios/01-clases-suscripcion/verificar.dart
+dart run maestria/modelado/ejercicios/02-secuencia-suscripcion/verificar.dart
+dart run maestria/modelado/ejercicios/03-estados-suscripcion/verificar.dart
+dart run maestria/modelado/ejercicios/04-flujo-arquitectura/verificar.dart
+```
+
+El primer comando comprueba que los cuatro enlaces de la guía resuelven y que el ejemplo de `elementos.json` parsea. Los otros verifican cada entrega; sustituye el directorio según lo que practiques. Todos funcionan desde la raíz del repositorio y solo usan la SDK de Dart. Mermaid sigue siendo texto versionable en Markdown: no se renderiza ni se convierte a imagen.
+
+## Transferencia a Flutter
+
+N5 no es un nivel reservado: es la misma decisión de POO y Dart aplicada cuando el consumidor es un widget. El paquete `maestria/flutter/` es independiente: tiene su propio `pubspec.yaml`, `pubspec.lock` y `analysis_options.yaml`, y el análisis raíz lo excluye. La ruta 01-25 sigue funcionando con solo Dart SDK; **este ejercicio requiere Flutter SDK en `PATH`**.
+
+El dominio de `lib/dominio.dart` declara un `Result` (`Exito` o `Fallo`) y un puerto `RepositorioResumen` con dos implementaciones deterministas. `lib/estado_pantalla.dart` declara el estado sellado `Cargando`, `ConDatos` y `ConError`. Tu entrega es `lib/entrega.dart`: recibe el repositorio por constructor, convierte el resultado en estado y muestra un texto por estado con una decisión `switch` exhaustiva. El error conserva el mensaje del fallo y no lanza excepción hacia el árbol de widgets.
+
+Las tres pistas están en `maestria/flutter/pistas.md`. La prueba de humo visible está en `maestria/flutter/test/`; las comprobaciones de los tres estados viven en `maestria/flutter/hidden/` y no forman parte del enunciado. La implementación de referencia está aislada en `maestria/_referencia/flutter/`: ningún verificador la lee y su salida solo nombra estados o fronteras incumplidas.
+
+Desde la raíz:
+
+```bash
+dart run maestria/flutter/verificar.dart
+```
+
+Dentro de `maestria/flutter/`:
+
+```bash
+flutter pub get
+flutter analyze
+flutter test
+flutter test hidden/
+```
+
+El primer comando es el que consume `maestria/progreso.dart` para N5: termina con 0 si los tres estados y la frontera de imports se cumplen, con 1 si falta algún estado o aparece `dart:io`, `dart:convert` o una referencia aislada en el código de entrega, y con 3 si Flutter no está disponible (el informe lo trata como pendiente). La interfaz usa `package:flutter/widgets.dart`: no se añaden paquetes de terceros y el `pubspec.yaml` raíz no cambia.

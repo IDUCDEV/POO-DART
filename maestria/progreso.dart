@@ -10,6 +10,12 @@ const String ejeIa = 'IA';
 /// Detección y decisión dentro del eje de IA.
 const List<String> nivelesIa = <String>['N3', 'N4'];
 
+/// Eje adicional para los ejercicios de modelado.
+const String ejeModelado = 'MODELADO';
+
+/// Detección y decisión dentro del eje de modelado.
+const List<String> nivelesModelado = <String>['N3', 'N4'];
+
 /// Tiempo máximo de ejecución de cada verificador.
 const Duration limiteVerificador = Duration(seconds: 60);
 
@@ -49,11 +55,13 @@ Future<void> main(List<String> argumentos) async {
   final String raiz = Directory.fromUri(Platform.script.resolve('../')).path;
 
   if (!manifiesto.existsSync() || !matriz.existsSync()) {
-    stderr.writeln('Faltan archivos del tier: evidencia.json o COMPETENCIAS.md.');
+    stderr
+        .writeln('Faltan archivos del tier: evidencia.json o COMPETENCIAS.md.');
     exit(2);
   }
 
-  final Map<String, String> nombres = _nombresDeMatriz(matriz.readAsStringSync());
+  final Map<String, String> nombres =
+      _nombresDeMatriz(matriz.readAsStringSync());
   final Map<String, dynamic> decoded;
   try {
     decoded = jsonDecode(manifiesto.readAsStringSync()) as Map<String, dynamic>;
@@ -136,7 +144,8 @@ List<String> _validar(
 
     final Object? competencia = entrada['competencia'];
     final Object? eje = entrada['eje'] ?? '';
-    if (eje is! String || (eje.isNotEmpty && eje != ejeIa)) {
+    if (eje is! String ||
+        (eje.isNotEmpty && eje != ejeIa && eje != ejeModelado)) {
       errores.add('eje desconocido "$eje" en una evidencia');
       continue;
     }
@@ -144,17 +153,19 @@ List<String> _validar(
       errores.add('la competencia $competencia no aparece en la matriz');
     }
 
-    if (eje == ejeIa) {
+    if (eje == ejeIa || eje == ejeModelado) {
+      final List<String> nivelesDelEje =
+          eje == ejeIa ? nivelesIa : nivelesModelado;
       final Object? cubiertas = entrada['niveles'];
       if (cubiertas is! List<dynamic> ||
-          cubiertas.length != nivelesIa.length ||
-          !nivelesIa.every((String nivel) => cubiertas.contains(nivel))) {
+          cubiertas.length != nivelesDelEje.length ||
+          !nivelesDelEje.every((String nivel) => cubiertas.contains(nivel))) {
         errores.add(
-          'el eje $ejeIa debe declarar los niveles ${nivelesIa.join(" y ")}',
+          'el eje $eje debe declarar los niveles ${nivelesDelEje.join(" y ")}',
         );
       }
       if (competencia is String && !vistos.add('$competencia/$eje')) {
-        errores.add('eje $ejeIa duplicado en $competencia');
+        errores.add('eje $eje duplicado en $competencia');
       }
       continue;
     }
@@ -180,8 +191,12 @@ Future<void> _informar(
   Map<String, String> nombres,
   String raiz,
 ) async {
-  final Map<String, List<Evidencia>> porCompetencia = <String, List<Evidencia>>{};
-  final Map<String, List<Evidencia>> iaPorCompetencia = <String, List<Evidencia>>{};
+  final Map<String, List<Evidencia>> porCompetencia =
+      <String, List<Evidencia>>{};
+  final Map<String, List<Evidencia>> iaPorCompetencia =
+      <String, List<Evidencia>>{};
+  final Map<String, List<Evidencia>> modeladoPorCompetencia =
+      <String, List<Evidencia>>{};
   for (final Object? entrada in entradas) {
     final Map<String, dynamic> mapa = entrada! as Map<String, dynamic>;
     final Evidencia evidencia = Evidencia(
@@ -198,6 +213,10 @@ Future<void> _informar(
       iaPorCompetencia
           .putIfAbsent(evidencia.competencia, () => <Evidencia>[])
           .add(evidencia);
+    } else if (evidencia.eje == ejeModelado) {
+      modeladoPorCompetencia
+          .putIfAbsent(evidencia.competencia, () => <Evidencia>[])
+          .add(evidencia);
     } else {
       porCompetencia
           .putIfAbsent(evidencia.competencia, () => <Evidencia>[])
@@ -207,24 +226,36 @@ Future<void> _informar(
 
   stdout.writeln('Progreso de maestría');
   _cabecera();
-  await _informarGrupo(porCompetencia, niveles, nombres, raiz, false);
+  await _informarGrupo(porCompetencia, niveles, nombres, raiz, '');
   if (iaPorCompetencia.isNotEmpty) {
     stdout.writeln();
     stdout.writeln('Restricciones con IA (N3 detección, N4 decisión)');
     _cabecera();
-    await _informarGrupo(iaPorCompetencia, nivelesIa, nombres, raiz, true);
+    await _informarGrupo(iaPorCompetencia, nivelesIa, nombres, raiz, ejeIa);
+  }
+  if (modeladoPorCompetencia.isNotEmpty) {
+    stdout.writeln();
+    stdout.writeln('Modelado (N3 detección, N4 decisión)');
+    _cabecera();
+    await _informarGrupo(
+      modeladoPorCompetencia,
+      nivelesModelado,
+      nombres,
+      raiz,
+      ejeModelado,
+    );
   }
 
   final Map<String, int> reservadas = <String, int>{};
   final Iterable<List<Evidencia>> grupos = <List<Evidencia>>[
     ...porCompetencia.values,
     ...iaPorCompetencia.values,
+    ...modeladoPorCompetencia.values,
   ];
   for (final List<Evidencia> grupo in grupos) {
     for (final Evidencia evidencia in grupo) {
-      final List<String> argumentos = evidencia.verificador
-          .split(RegExp(r'\s+'))
-          .sublist(1);
+      final List<String> argumentos =
+          evidencia.verificador.split(RegExp(r'\s+')).sublist(1);
       final String? ruta = _rutaDeVerificador(argumentos);
       if (ruta == null) {
         continue;
@@ -250,20 +281,21 @@ void _cabecera() {
   stdout.writeln('-' * 100);
 }
 
-/// Informa de un eje: el normal usa [niveles] y el de IA usa [nivelesIa].
+/// Informa de un eje: el normal usa [niveles] y los adicionales sus propios.
 Future<void> _informarGrupo(
   Map<String, List<Evidencia>> porCompetencia,
   List<String> nivelesDelEje,
   Map<String, String> nombres,
   String raiz,
-  bool esIa,
+  String eje,
 ) async {
-  for (final MapEntry<String, List<Evidencia>> grupo in porCompetencia.entries) {
+  for (final MapEntry<String, List<Evidencia>> grupo
+      in porCompetencia.entries) {
     stderr.writeln('Comprobando ${grupo.key}...');
     final String nombre = nombres[grupo.key] ?? grupo.key;
-    final String etiqueta = esIa
-        ? '${grupo.key} $nombre IA'
-        : '${grupo.key} $nombre';
+    final String etiqueta = eje.isEmpty
+        ? '${grupo.key} $nombre'
+        : '${grupo.key} $nombre ${eje == ejeIa ? 'IA' : 'Modelado'}';
     final Map<String, EstadoEvidencia> estados = <String, EstadoEvidencia>{};
 
     int alcanzado = -1;
@@ -292,16 +324,15 @@ Future<void> _informarGrupo(
         alcanzado = indice;
         continue;
       }
-      final String estadoTexto = estado == EstadoEvidencia.pendiente
-          ? 'pendiente'
-          : 'no superada';
+      final String estadoTexto =
+          estado == EstadoEvidencia.pendiente ? 'pendiente' : 'no superada';
       siguiente = '$nivel: ${_ciego(evidencia.criterio)} ($estadoTexto)';
       break;
     }
 
     final String nivelTexto = alcanzado < 0
         ? '—'
-        : esIa && alcanzado == 1
+        : eje.isNotEmpty && alcanzado == 1
             ? 'N3+N4'
             : nivelesDelEje[alcanzado];
     stdout.writeln(
@@ -333,9 +364,14 @@ Future<EstadoEvidencia> _intentar(Evidencia evidencia, String raiz) async {
       argumentos,
       workingDirectory: raiz,
     ).timeout(limiteVerificador);
-    return resultado.exitCode == 0
-        ? EstadoEvidencia.lograda
-        : EstadoEvidencia.noSuperada;
+    if (resultado.exitCode == 0) {
+      return EstadoEvidencia.lograda;
+    }
+    // El verificador de Flutter usa este código cuando falta el SDK.
+    if (resultado.exitCode == 3) {
+      return EstadoEvidencia.pendiente;
+    }
+    return EstadoEvidencia.noSuperada;
   } on ProcessException {
     return EstadoEvidencia.noSuperada;
   } on Object {

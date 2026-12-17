@@ -1,0 +1,8 @@
+# Opciones propias del paquete anidado. El paquete raíz excluye esta ruta.
+analyzer:
+  exclude:
+    - build/**
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
