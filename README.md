@@ -98,8 +98,8 @@ Cambia la ruta por el módulo que quieras explorar.
 
 ### Ruta recomendada si empiezas desde cero
 
-1. **Módulos 01-05** — fundamentos: clases, encapsulamiento, herencia, polimorfismo y abstracción.
-2. **Prácticas 01-05** — haz primero tu intento y después compara con `solucion.dart`.
+1. **Módulos 01-05** — fundamentos: clases, encapsulamiento, herencia, polimorfismo y abstracción. [x]
+2. **Prácticas 01-05** — haz primero tu intento y después compara con `solucion.dart`. [x]
 3. **Módulos 06-13** — mixins, `sealed`, generics, SOLID, patrones, records, null safety y async.
 4. **Prácticas 06-13** — resuelve cada reto antes de mirar `solucion.dart`.
 5. **Proyectos 01-03** — integración de la base.
