@@ -7,40 +7,57 @@ abstract class Almacenable {
 }
 
 class ArchivoMemoria implements Almacenable {
-  // TODO: estado interno
+  // estado interno
+  String info;
+
+  ArchivoMemoria([this.info = ""]);
 
   @override
   void guardar(String dato) {
-    // TODO
+    info += dato;
   }
 
   @override
   String leer() {
-    // TODO
-    return '';
+    return info;
   }
 }
 
 class ArchivoTextoSimulado implements Almacenable {
-  // TODO: estado interno
+  // estado interno
+  String info;
+  ArchivoTextoSimulado([this.info = ""]);
 
   @override
   void guardar(String dato) {
-    // TODO
+    info += dato;
   }
 
   @override
   String leer() {
-    // TODO
-    return '';
+    return info;
   }
 }
 
 void procesar(Almacenable almacenable) {
-  // TODO: usa el contrato sin depender de la clase concreta
+  // usa el contrato sin depender de la clase concreta
+  if (almacenable is ArchivoMemoria) {
+    print("Es un archivo de memoria");
+  } else {
+    print("Es un archivo de texto simulado");
+  }
 }
 
 void main() {
-  // TODO: demuestra intercambio de implementaciones
+  // demuestra intercambio de implementaciones
   print('Reto 05: implementa tu solucion en este archivo.');
+
+  final List<Almacenable> canales = [
+    ArchivoMemoria("Es mi archivo"),
+    ArchivoTextoSimulado("yo los bendigo"),
+  ];
+
+  for (var elemento in canales) {
+    print(elemento.leer());
+  }
 }
