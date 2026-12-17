@@ -1,0 +1,9 @@
+{
+  "clases": ["Suscripcion", "Plan", "EstadoSuscripcion"],
+  "relaciones": ["Suscripcion --> Plan", "Suscripcion --> EstadoSuscripcion"],
+  "mensajes": [],
+  "estados": [],
+  "flechas_prohibidas": [],
+  "api": "lib/proyectos/suscripciones.dart",
+  "requisitos": ["R01", "R02"]
+}

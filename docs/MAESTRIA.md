@@ -12,7 +12,7 @@ Desde la raíz del repositorio:
 dart run maestria/progreso.dart
 ```
 
-El comando lee `maestria/evidencia.json`, ejecuta los verificadores disponibles e imprime una fila por competencia con el nivel alcanzado y la siguiente evidencia. N1 y N2 se apoyan en demos y tests del repositorio; N3 se apoya en los casos de detección y N4 en los ejercicios de ambigüedad. N5 sigue reservado a un cambio posterior y aparece como **pendiente** mientras su verificador no exista.
+El comando lee `maestria/evidencia.json`, ejecuta los verificadores disponibles e imprime una fila por competencia con el nivel alcanzado y la siguiente evidencia. N1 y N2 se apoyan en demos y tests del repositorio; N3 se apoya en los casos de detección y N4 en los ejercicios de ambigüedad. N5 sigue reservado a un cambio posterior y aparece como **pendiente** mientras su verificador no exista. Después del informe principal aparece una sección aparte con el eje de restricciones con IA, que registra detección y decisión sin sustituir a N1-N5.
 
 Un verificador que no supera su criterio se marca como «no superada». El informe no muestra la salida de los verificadores ni fragmentos de implementaciones de referencia.
 
@@ -142,3 +142,75 @@ dart run maestria/ambiguedad/verificar.dart
 ```
 
 Los tres primeros verifican un ejercicio; el último ejecuta los tres y termina con 0 solo si todos están resueltos.
+
+## Restricciones con IA
+
+Este eje invierte la dirección de la detección: no corriges el código, sino que escribes la restricción que habría impedido el defecto. El flujo es siempre el mismo:
+
+1. Abre `maestria/ia/contratos/plantilla_generacion.md` y completa **INTENCION**, **INVARIANTES**, **LIMITES** y **CRITERIOS** en el `contrato.md` de la kata. `ejemplo_completado.md` muestra los cuatro apartados desarrollados.
+2. Ejecuta `generado.dart` con `dart run`. Compila y muestra un resultado incorrecto atribuible a una sola invariante ausente.
+3. Escribe `revision.md`: una línea `- ID:` con un identificador de `maestria/ia/contratos/invariantes.md` y los cuatro apartados del checklist de decisión.
+4. Ejecuta el verificador. No edites `generado.dart`: el verificador detecta cualquier cambio y no muestra la solución.
+
+| Kata | Defecto observado | Pistas |
+|---|---|---|
+| `01-dependencia-infraestructura` | El importe sale del entorno del proceso | `maestria/ia/pistas/01.md` |
+| `02-reloj-oculto` | La vigencia cambia con la fecha del sistema | `maestria/ia/pistas/02.md` |
+| `03-valor-constructor-publico` | El constructor acepta un importe negativo | `maestria/ia/pistas/03.md` |
+| `04-decision-incompleta` | Una variante cae en un texto genérico | `maestria/ia/pistas/04.md` |
+
+### Formato de `revision.md`
+
+```markdown
+- ID: INV-00
+
+## Decisión
+
+
+## Alternativa descartada
+
+
+## Consecuencia
+
+
+## Cuándo no aplicar
+
+```
+
+`INV-00` es solo un ejemplo: ningún enunciado de kata indica qué identificador corresponde. El catálogo contiene más identificadores que katas. Si el verificador falla, nombra el apartado ausente o dice que el identificador no corresponde, sin revelar cuál sería el correcto.
+
+### Fitness tests
+
+Los fitness tests leen el código como texto, no lo importan. Cada uno acepta una ruta opcional; sin argumentos usa `maestria/ia/fitness/muestras/dominio_limpio.dart`.
+
+| Regla | Comando |
+|---|---|
+| Sin `dart:io` ni `dart:convert` en dominio | `dart run maestria/ia/fitness/imports_prohibidos.dart` |
+| Reloj recibido por parámetro | `dart run maestria/ia/fitness/reloj_inyectado.dart` |
+| Decisión exhaustiva sobre tipo sellado | `dart run maestria/ia/fitness/decision_exhaustiva.dart` |
+| Value object con constructor privado y factory | `dart run maestria/ia/fitness/constructor_privado.dart` |
+
+Para ver un fallo, añade la muestra defectuosa:
+
+```bash
+dart run maestria/ia/fitness/imports_prohibidos.dart maestria/ia/fitness/muestras/dominio_con_io.dart
+```
+
+`dart run maestria/ia/fitness/verificar.dart` ejecuta las cuatro reglas sobre la muestra limpia y termina con 0 solo si todas pasan.
+
+### Checklist y verificadores
+
+```bash
+dart run maestria/ia/verificar_checklist.dart
+dart run maestria/ia/katas/01-dependencia-infraestructura/generado.dart
+dart run maestria/ia/katas/01-dependencia-infraestructura/verificar.dart
+dart run maestria/ia/katas/02-reloj-oculto/verificar.dart
+dart run maestria/ia/katas/03-valor-constructor-publico/verificar.dart
+dart run maestria/ia/katas/04-decision-incompleta/verificar.dart
+```
+
+El primer comando verifica la plantilla de checklist; los demás muestran el defecto de la kata 01 y comprueban cada entrega. Sustituye el directorio de la kata según lo que practiques. El verificador solo imprime nombres de criterios cumplidos e incumplidos, nunca fragmentos de la solución ni rutas hacia `maestria/_referencia/ia/`.
+
+### Rúbrica breve del checklist
+
+La **decisión** nombra la restricción y el mecanismo que la hace cumplir. La **alternativa descartada** nombra una opción plausible y por qué no basta. La **consecuencia** dice qué comportamiento cambia al aplicarla. **Cuándo no aplicar** delimita el contexto en que la regla sería dañina o innecesaria. El verificador comprueba presencia, no calidad: si falta un apartado, nombra ese apartado y no propone contenido.

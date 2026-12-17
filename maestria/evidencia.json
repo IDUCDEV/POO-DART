@@ -107,6 +107,11 @@
     {"competencia": "C18", "nivel": "N2", "verificador": "dart test test/proyectos/proyecto_07_suscripciones_test.dart", "criterio": "El test del proyecto 07 pasa"},
     {"competencia": "C18", "nivel": "N3", "verificador": "dart run maestria/deteccion/casos/03-reloj-oculto-dominio/verificar.dart", "criterio": "Caso 03: La campaña se construye con la fecha recibida y termina un día después."},
     {"competencia": "C18", "nivel": "N4", "verificador": "dart run maestria/ambiguedad/03-capstone-auditoria/verificar.dart", "criterio": "Ejercicio 03: la decisión de auditoría respeta el fitness test de arquitectura."},
-    {"competencia": "C18", "nivel": "N5", "verificador": "dart run maestria/flutter/verificar.dart", "criterio": "La arquitectura se replica en Flutter"}
+    {"competencia": "C18", "nivel": "N5", "verificador": "dart run maestria/flutter/verificar.dart", "criterio": "La arquitectura se replica en Flutter"},
+
+    {"competencia": "C15", "eje": "IA", "niveles": ["N3", "N4"], "verificador": "dart run maestria/ia/katas/01-dependencia-infraestructura/verificar.dart", "criterio": "Kata 01: el contrato declara límites de dependencia y la revisión nombra la invariante de frontera."},
+    {"competencia": "C17", "eje": "IA", "niveles": ["N3", "N4"], "verificador": "dart run maestria/ia/katas/02-reloj-oculto/verificar.dart", "criterio": "Kata 02: el contrato fija la invariante temporal y la revisión identifica el criterio."},
+    {"competencia": "C12", "eje": "IA", "niveles": ["N3", "N4"], "verificador": "dart run maestria/ia/katas/03-valor-constructor-publico/verificar.dart", "criterio": "Kata 03: el contrato declara la invariante del value object y el checklist registra la decisión."},
+    {"competencia": "C09", "eje": "IA", "niveles": ["N3", "N4"], "verificador": "dart run maestria/ia/katas/04-decision-incompleta/verificar.dart", "criterio": "Kata 04: el contrato exige cobertura de variantes y la revisión nombra el criterio."}
   ]
 }

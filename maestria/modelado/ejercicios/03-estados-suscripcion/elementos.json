@@ -1,0 +1,9 @@
+{
+  "clases": ["Suscripcion", "EstadoSuscripcion"],
+  "relaciones": [],
+  "mensajes": [],
+  "estados": ["activa", "vencida", "cancelada", "activa --> vencida: marcarVencida", "activa --> cancelada: cancelar"],
+  "flechas_prohibidas": [],
+  "api": "lib/proyectos/suscripciones.dart",
+  "requisitos": ["R01", "R02"]
+}

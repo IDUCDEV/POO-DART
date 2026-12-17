@@ -12,7 +12,7 @@ Esta matriz define qué significa dominar cada tema de la ruta 01-25 y de los pr
 | N4 | Decidir | ¿Elijo entre alternativas y justifico la consecuencia? |
 | N5 | Transferir | ¿Aplico la idea en otro contexto sin copiar la solución? |
 
-El orden N1 → N5 va de menor a mayor autonomía y se mantiene en todas las filas. La evidencia de N1 y N2 ya existe en el repositorio, la de N3 se apoya en los ocho casos de `maestria/deteccion/` y la de N4 en los tres ejercicios de `maestria/ambiguedad/`. La de N5 sigue reservada a `maestria-flutter`. Mientras un verificador no exista, `maestria/progreso.dart` marca la evidencia como **pendiente**, no como fallo; un verificador presente que no supera su criterio cuenta como **no superada**.
+El orden N1 → N5 va de menor a mayor autonomía y se mantiene en todas las filas. La evidencia de N1 y N2 ya existe en el repositorio, la de N3 se apoya en los ocho casos de `maestria/deteccion/` y la de N4 en los tres ejercicios de `maestria/ambiguedad/`. La de N5 sigue reservada a `maestria-flutter`. Además, el eje de IA registra detección y decisión sobre restricciones para generación de código, sin sustituir las evidencias N1-N5. Mientras un verificador no exista, `maestria/progreso.dart` marca la evidencia como **pendiente**, no como fallo; un verificador presente que no supera su criterio cuenta como **no superada**.
 
 ## Matriz
 
@@ -36,6 +36,17 @@ El orden N1 → N5 va de menor a mayor autonomía y se mantiene en todas las fil
 | C16 | Dominio aplicado I | `proyectos/01`, `proyectos/02`, `proyectos/03` | Reconoce value objects, estados y repositorios en el proyecto 01. *(demo: `proyectos/01-sistema-biblioteca/solucion/biblioteca.dart`)* | Completa un caso de uso del proyecto 01 y lo contrasta con su test. *(test: `test/proyectos/proyecto_01_biblioteca_test.dart`)* | Detecta un constructor público que permite un estado prohibido por la regla de negocio. *(caso 06: `maestria/deteccion/casos/06-constructor-sin-validacion/verificar.dart`)* | Ejercicio 01: la decisión sitúa la conversión de moneda fuera de la política de multas. *(ejercicio 01: `maestria/ambiguedad/01-biblioteca-moneda/verificar.dart`)* | Implementa el mismo caso de uso en el paquete Flutter. *(transferencia: `maestria/flutter/verificar.dart`)* |
 | C17 | Integración avanzada | `proyectos/04`, `proyectos/05`, `proyectos/06` | Identifica rangos, idempotencia, backpressure y capas en los proyectos 04-06. *(demo: `proyectos/04-motor-reservas/solucion/reservas.dart`)* | Completa el proyecto 04 y verifica solapamientos con su test. *(test: `test/proyectos/proyecto_04_reservas_test.dart`)* | Detecta una regla que toma el tiempo del sistema en lugar de la fecha recibida. *(caso 03: `maestria/deteccion/casos/03-reloj-oculto-dominio/verificar.dart`)* | Ejercicio 03: la decisión de capas queda registrada como ADR breve. *(ejercicio 03: `maestria/ambiguedad/03-capstone-auditoria/verificar.dart`)* | Traslada la decisión de capas al paquete Flutter. *(transferencia: `maestria/flutter/verificar.dart`)* |
 | C18 | Arquitectura aplicada | `proyectos/07`, `proyectos/08`, `proyectos/09`, `proyectos/10` | Reconoce puertos, especificaciones, smells y fitness test en los proyectos 07-10. *(demo: `proyectos/07-servicio-suscripciones/solucion/suscripciones.dart`)* | Completa el proyecto 07 y pasa su verificador de starter. *(test: `test/proyectos/proyecto_07_suscripciones_test.dart`)* | Detecta una regla que toma el tiempo del sistema en lugar de la fecha recibida. *(caso 03: `maestria/deteccion/casos/03-reloj-oculto-dominio/verificar.dart`)* | Ejercicio 03: la decisión de auditoría respeta el fitness test de arquitectura. *(ejercicio 03: `maestria/ambiguedad/03-capstone-auditoria/verificar.dart`)* | Replica la arquitectura completa en el paquete Flutter sin portar dudas. *(transferencia: `maestria/flutter/verificar.dart`)* |
+
+## Restricciones con IA
+
+El eje IA no sustituye a los niveles N1-N5: añade una comprobación de detección y decisión sobre el contrato que se escribiría antes de pedir código. Cada kata se registra con un verificador que cubre N3 y N4 de la competencia vinculada.
+
+| Kata | Competencia | N3 — Detectar | N4 — Decidir |
+|---|---|---|---|
+| `01-dependencia-infraestructura` | C15 | Declara la invariante de frontera sin parchear el código. *(kata 01: `maestria/ia/katas/01-dependencia-infraestructura/verificar.dart`)* | Completa el contrato y el checklist de decisión con su consecuencia. *(kata 01: `maestria/ia/katas/01-dependencia-infraestructura/verificar.dart`)* |
+| `02-reloj-oculto` | C17 | Identifica la invariante temporal del resultado observado. *(kata 02: `maestria/ia/katas/02-reloj-oculto/verificar.dart`)* | Justifica la alternativa descartada y cuándo no aplicar la regla. *(kata 02: `maestria/ia/katas/02-reloj-oculto/verificar.dart`)* |
+| `03-valor-constructor-publico` | C12 | Detecta qué invariante del value object se incumple. *(kata 03: `maestria/ia/katas/03-valor-constructor-publico/verificar.dart`)* | Decide la frontera de validación y describe su consecuencia. *(kata 03: `maestria/ia/katas/03-valor-constructor-publico/verificar.dart`)* |
+| `04-decision-incompleta` | C09 | Detecta la variante que queda sin respuesta. *(kata 04: `maestria/ia/katas/04-decision-incompleta/verificar.dart`)* | Justifica la decisión exhaustiva frente al campo opcional. *(kata 04: `maestria/ia/katas/04-decision-incompleta/verificar.dart`)* |
 
 ## Cobertura de la ruta
 
@@ -85,6 +96,7 @@ Cada tema de `docs/RUTA-EXTENDIDA.md` y de `docs/PROYECTOS-EXTENDIDOS.md`, y cad
 - **Test existente** (`test/`): el contrato del repositorio valida la solución de referencia o tu entrega.
 - **Caso de detección**: verificador propio en `maestria/deteccion/casos/`; exige respuesta completa y parche corregido.
 - **Decisión**: verificador propio en `maestria/ambiguedad/`; exige tres preguntas, un ADR con tres apartados y el nuevo comportamiento sin romper el contrato del proyecto anclado.
+- **Restricciones con IA**: verificador propio en `maestria/ia/katas/`; exige contrato con cuatro apartados, identificación de la invariante y checklist de decisión, sin editar el código generado. Se informa en una sección separada del eje N1-N5.
 - **Transferencia**: ruta reservada para un cambio posterior del tier. Un verificador ausente se informa como pendiente; un verificador presente que devuelve otro código de salida cuenta como evidencia no superada.
 
 Para ver el estado actual:

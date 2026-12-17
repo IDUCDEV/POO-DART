@@ -1,0 +1,9 @@
+{
+  "clases": ["ServicioSuscripciones", "PasarelaPago", "RepositorioSuscripciones", "Notificador"],
+  "relaciones": [],
+  "mensajes": ["S1: alta", "S2: cobrar", "S3: guardar", "S4: enviar"],
+  "estados": [],
+  "flechas_prohibidas": [],
+  "api": "lib/proyectos/suscripciones.dart",
+  "requisitos": ["R01", "R02"]
+}

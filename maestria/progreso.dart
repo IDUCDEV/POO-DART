@@ -4,6 +4,12 @@ import 'dart:io';
 /// Niveles de la matriz, de menor a mayor autonomía.
 const List<String> niveles = <String>['N1', 'N2', 'N3', 'N4', 'N5'];
 
+/// Eje adicional para las katas de restricciones con IA.
+const String ejeIa = 'IA';
+
+/// Detección y decisión dentro del eje de IA.
+const List<String> nivelesIa = <String>['N3', 'N4'];
+
 /// Tiempo máximo de ejecución de cada verificador.
 const Duration limiteVerificador = Duration(seconds: 60);
 
@@ -14,12 +20,20 @@ class Evidencia {
     required this.nivel,
     required this.verificador,
     required this.criterio,
+    this.eje = '',
+    this.niveles = const <String>[],
   });
 
   final String competencia;
   final String nivel;
   final String verificador;
   final String criterio;
+  final String eje;
+  final List<String> niveles;
+
+  /// Niveles que cubre esta evidencia; por defecto solo [nivel].
+  List<String> get nivelesCubiertos =>
+      niveles.isEmpty ? <String>[nivel] : niveles;
 }
 
 /// Estado de una evidencia después de intentarla.
@@ -111,7 +125,6 @@ List<String> _validar(
     }
     for (final String clave in <String>[
       'competencia',
-      'nivel',
       'verificador',
       'criterio',
     ]) {
@@ -122,18 +135,40 @@ List<String> _validar(
     }
 
     final Object? competencia = entrada['competencia'];
+    final Object? eje = entrada['eje'] ?? '';
+    if (eje is! String || (eje.isNotEmpty && eje != ejeIa)) {
+      errores.add('eje desconocido "$eje" en una evidencia');
+      continue;
+    }
+    if (competencia is! String || !nombres.containsKey(competencia)) {
+      errores.add('la competencia $competencia no aparece en la matriz');
+    }
+
+    if (eje == ejeIa) {
+      final Object? cubiertas = entrada['niveles'];
+      if (cubiertas is! List<dynamic> ||
+          cubiertas.length != nivelesIa.length ||
+          !nivelesIa.every((String nivel) => cubiertas.contains(nivel))) {
+        errores.add(
+          'el eje $ejeIa debe declarar los niveles ${nivelesIa.join(" y ")}',
+        );
+      }
+      if (competencia is String && !vistos.add('$competencia/$eje')) {
+        errores.add('eje $ejeIa duplicado en $competencia');
+      }
+      continue;
+    }
+
     final Object? nivel = entrada['nivel'];
-    if (competencia is! String || nivel is! String) {
+    if (nivel is! String) {
+      errores.add('falta "nivel" en una evidencia');
       continue;
     }
     if (!niveles.contains(nivel)) {
       errores.add('nivel desconocido "$nivel" en $competencia');
     }
-    if (!vistos.add('$competencia/$nivel')) {
+    if (competencia is String && !vistos.add('$competencia/$nivel')) {
       errores.add('nivel duplicado $competencia/$nivel');
-    }
-    if (!nombres.containsKey(competencia)) {
-      errores.add('la competencia $competencia no aparece en la matriz');
     }
   }
   return errores;
@@ -146,60 +181,46 @@ Future<void> _informar(
   String raiz,
 ) async {
   final Map<String, List<Evidencia>> porCompetencia = <String, List<Evidencia>>{};
+  final Map<String, List<Evidencia>> iaPorCompetencia = <String, List<Evidencia>>{};
   for (final Object? entrada in entradas) {
     final Map<String, dynamic> mapa = entrada! as Map<String, dynamic>;
     final Evidencia evidencia = Evidencia(
       competencia: mapa['competencia']! as String,
-      nivel: mapa['nivel']! as String,
+      nivel: mapa['nivel'] as String? ?? '',
       verificador: mapa['verificador']! as String,
       criterio: mapa['criterio']! as String,
+      eje: mapa['eje'] as String? ?? '',
+      niveles: (mapa['niveles'] as List<dynamic>? ?? const <dynamic>[])
+          .map((Object? nivel) => nivel! as String)
+          .toList(growable: false),
     );
-    porCompetencia.putIfAbsent(evidencia.competencia, () => <Evidencia>[])
-        .add(evidencia);
+    if (evidencia.eje == ejeIa) {
+      iaPorCompetencia
+          .putIfAbsent(evidencia.competencia, () => <Evidencia>[])
+          .add(evidencia);
+    } else {
+      porCompetencia
+          .putIfAbsent(evidencia.competencia, () => <Evidencia>[])
+          .add(evidencia);
+    }
   }
 
   stdout.writeln('Progreso de maestría');
-  stdout.writeln('Competencia                     Nivel   Siguiente evidencia');
-  stdout.writeln('-' * 100);
-
-  for (final MapEntry<String, List<Evidencia>> grupo in porCompetencia.entries) {
-    stderr.writeln('Comprobando ${grupo.key}...');
-    final String nombre = nombres[grupo.key] ?? grupo.key;
-    final String etiqueta = '${grupo.key} $nombre';
-    final Map<String, Evidencia> porNivel = <String, Evidencia>{
-      for (final Evidencia evidencia in grupo.value) evidencia.nivel: evidencia,
-    };
-
-    int alcanzado = -1;
-    String siguiente = 'completa';
-    for (int indice = 0; indice < niveles.length; indice++) {
-      final Evidencia? evidencia = porNivel[niveles[indice]];
-      if (evidencia == null) {
-        siguiente = '${niveles[indice]}: sin evidencia declarada';
-        break;
-      }
-      final EstadoEvidencia estado = await _intentar(evidencia, raiz);
-      if (estado == EstadoEvidencia.lograda) {
-        alcanzado = indice;
-        continue;
-      }
-      final String estadoTexto = estado == EstadoEvidencia.pendiente
-          ? 'pendiente'
-          : 'no superada';
-      siguiente = '${evidencia.nivel}: ${_ciego(evidencia.criterio)} '
-          '($estadoTexto)';
-      break;
-    }
-
-    final String nivelTexto = alcanzado < 0 ? '—' : niveles[alcanzado];
-    stdout.writeln(
-      '${_cortar(etiqueta, 32).padRight(32)}${nivelTexto.padRight(8)}'
-      '${_cortar(siguiente, 58)}',
-    );
+  _cabecera();
+  await _informarGrupo(porCompetencia, niveles, nombres, raiz, false);
+  if (iaPorCompetencia.isNotEmpty) {
+    stdout.writeln();
+    stdout.writeln('Restricciones con IA (N3 detección, N4 decisión)');
+    _cabecera();
+    await _informarGrupo(iaPorCompetencia, nivelesIa, nombres, raiz, true);
   }
 
   final Map<String, int> reservadas = <String, int>{};
-  for (final List<Evidencia> grupo in porCompetencia.values) {
+  final Iterable<List<Evidencia>> grupos = <List<Evidencia>>[
+    ...porCompetencia.values,
+    ...iaPorCompetencia.values,
+  ];
+  for (final List<Evidencia> grupo in grupos) {
     for (final Evidencia evidencia in grupo) {
       final List<String> argumentos = evidencia.verificador
           .split(RegExp(r'\s+'))
@@ -220,6 +241,73 @@ Future<void> _informar(
     for (final MapEntry<String, int> reserva in reservadas.entries) {
       stdout.writeln('  ${reserva.key}: ${reserva.value}');
     }
+  }
+}
+
+/// Imprime la cabecera común de los informes.
+void _cabecera() {
+  stdout.writeln('Competencia                     Nivel   Siguiente evidencia');
+  stdout.writeln('-' * 100);
+}
+
+/// Informa de un eje: el normal usa [niveles] y el de IA usa [nivelesIa].
+Future<void> _informarGrupo(
+  Map<String, List<Evidencia>> porCompetencia,
+  List<String> nivelesDelEje,
+  Map<String, String> nombres,
+  String raiz,
+  bool esIa,
+) async {
+  for (final MapEntry<String, List<Evidencia>> grupo in porCompetencia.entries) {
+    stderr.writeln('Comprobando ${grupo.key}...');
+    final String nombre = nombres[grupo.key] ?? grupo.key;
+    final String etiqueta = esIa
+        ? '${grupo.key} $nombre IA'
+        : '${grupo.key} $nombre';
+    final Map<String, EstadoEvidencia> estados = <String, EstadoEvidencia>{};
+
+    int alcanzado = -1;
+    String siguiente = 'completa';
+    for (int indice = 0; indice < nivelesDelEje.length; indice++) {
+      final String nivel = nivelesDelEje[indice];
+      Evidencia? evidencia;
+      for (final Evidencia candidata in grupo.value) {
+        if (candidata.nivelesCubiertos.contains(nivel)) {
+          evidencia = candidata;
+          break;
+        }
+      }
+      if (evidencia == null) {
+        siguiente = '$nivel: sin evidencia declarada';
+        break;
+      }
+      final String clave = '${evidencia.competencia}/${evidencia.eje}/'
+          '${evidencia.verificador}';
+      EstadoEvidencia estado = estados[clave] ?? EstadoEvidencia.pendiente;
+      if (!estados.containsKey(clave)) {
+        estado = await _intentar(evidencia, raiz);
+        estados[clave] = estado;
+      }
+      if (estado == EstadoEvidencia.lograda) {
+        alcanzado = indice;
+        continue;
+      }
+      final String estadoTexto = estado == EstadoEvidencia.pendiente
+          ? 'pendiente'
+          : 'no superada';
+      siguiente = '$nivel: ${_ciego(evidencia.criterio)} ($estadoTexto)';
+      break;
+    }
+
+    final String nivelTexto = alcanzado < 0
+        ? '—'
+        : esIa && alcanzado == 1
+            ? 'N3+N4'
+            : nivelesDelEje[alcanzado];
+    stdout.writeln(
+      '${_cortar(etiqueta, 32).padRight(32)}${nivelTexto.padRight(8)}'
+      '${_cortar(siguiente, 58)}',
+    );
   }
 }
 
