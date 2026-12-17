@@ -12,7 +12,7 @@ Desde la raíz del repositorio:
 dart run maestria/progreso.dart
 ```
 
-El comando lee `maestria/evidencia.json`, ejecuta los verificadores disponibles e imprime una fila por competencia con el nivel alcanzado y la siguiente evidencia. N1 y N2 se apoyan en demos y tests del repositorio; N3, N4 y N5 están reservados a los cambios posteriores del tier y aparecen como **pendientes** mientras sus verificadores no existan.
+El comando lee `maestria/evidencia.json`, ejecuta los verificadores disponibles e imprime una fila por competencia con el nivel alcanzado y la siguiente evidencia. N1 y N2 se apoyan en demos y tests del repositorio; N3 se apoya en los casos de detección y N4 en los ejercicios de ambigüedad. N5 sigue reservado a un cambio posterior y aparece como **pendiente** mientras su verificador no exista.
 
 Un verificador que no supera su criterio se marca como «no superada». El informe no muestra la salida de los verificadores ni fragmentos de implementaciones de referencia.
 
@@ -53,6 +53,92 @@ dart test
 1. Abre `maestria/COMPETENCIAS.md` y elige una fila.
 2. Ejecuta `dart run maestria/progreso.dart` para ver qué nivel tienes ya demostrado.
 3. Mira la celda del siguiente nivel: describe la acción que debes realizar y el artefacto que la demuestra.
-4. Cuando los verificadores de detección, decisión y transferencia estén disponibles, sus comandos se documentarán aquí y el informe dejará de marcarlos como pendientes.
+4. Cuando los verificadores de decisión y transferencia estén disponibles, sus comandos se documentarán aquí y el informe dejará de marcarlos como pendientes.
 
 La matriz no puntúa horas ni lecturas: solo artefactos verificables.
+
+## Casos de detección
+
+La detección entrena la lectura crítica: encontrar un defecto sutil en código ajeno, explicarlo y corregirlo sin que la solución esté a la vista. Cada caso parte de un tema ya visto en los módulos 14, 16, 17, 24, 09 o 10 y se resuelve en tres pasos: analizar `caso.dart`, declarar el hallazgo en `respuesta.md` y corregir `parche.dart`.
+
+| Caso | Familia | Identificador |
+|---|---|---|
+| `01-igualdad-sin-hashcode` | Igualdad sin `hashCode` | `EQ-01` |
+| `02-sustitucion-lsp` | Sustitución que rompe LSP | `LSP-01` |
+| `03-reloj-oculto-dominio` | `DateTime.now()` en el dominio | `RELOJ-01` |
+| `04-suscripcion-stream` | Suscripción de stream sin cancelar | `STREAM-01` |
+| `05-copia-superficial` | `copyWith` superficial sobre objeto mutable | `COPIA-01` |
+| `06-constructor-sin-validacion` | Constructor que evita la validación | `CTOR-01` |
+| `07-dependencia-infraestructura` | Dependencia de infraestructura en el dominio | `CAPA-01` |
+| `08-valor-anulable` | Acceso inseguro a valor anulable | `NULL-01` |
+
+### Formato de respuesta
+
+Cada `respuesta.md` usa esta plantilla, con los cinco campos por defecto y el conteo de pistas:
+
+```markdown
+- ID: 
+- LINEA: 
+- PRINCIPIO: 
+- CONSECUENCIA: 
+- CORRECCION: 
+
+PISTAS_USADAS: 0
+```
+
+Los identificadores posibles aparecen en la plantilla, pero no se indica cuál corresponde al caso. El verificador comprueba que los cinco campos estén completos, que el identificador declarado pertenezca al caso y que el parche corrija el comportamiento. Si falta un campo, nombra el campo; si el identificador es incorrecto, no revela cuál sería el correcto.
+
+### Pistas
+
+Las pistas están en `maestria/deteccion/pistas/<caso>/` y se consultan de una en una, de la general a la concreta. Puedes parar en la primera que te baste y anotar cuántas usaste en `PISTAS_USADAS`. El conteo es informativo: no concede ni quita el nivel.
+
+Las soluciones de referencia viven en `maestria/_referencia/`. Ningún caso, parche, respuesta ni verificador las importa: son material de consulta separado, no parte de la verificación.
+
+### Comandos
+
+Desde la raíz del repositorio:
+
+```bash
+dart run maestria/deteccion/casos/01-igualdad-sin-hashcode/caso.dart
+dart run maestria/deteccion/casos/01-igualdad-sin-hashcode/verificar.dart
+dart run maestria/deteccion/verificar.dart
+```
+
+El primero muestra la situación defectuosa; el segundo verifica un caso e imprime solo criterios cumplidos, incumplidos y pistas usadas; el tercero ejecuta los ocho casos y termina con código 0 solo si todos están resueltos. Sustituye `01-igualdad-sin-hashcode` por el directorio del caso que quieras practicar.
+
+## Cambios de requisitos
+
+N4 entrena la decisión: un requisito llega incompleto sobre un proyecto que ya pasa sus tests, y hay que preguntar antes de programar. Cada ejercicio de `maestria/ambiguedad/` se ancla a un proyecto existente sin copiarlo y sigue siempre el mismo flujo:
+
+1. Lee `contexto.md` para recordar la API vigente y el test que no se puede romper.
+2. Lee `change-request.md` y escribe en `preguntas.md` al menos tres preguntas concretas para Producto.
+3. Solo después abre `respuestas.md`. Contiene exactamente tres decisiones que el enunciado no fija.
+4. Justifica tu elección en `decisiones.md` con un ADR breve: decisión, alternativa descartada y consecuencias.
+5. Implementa la fachada en `entrega.dart` y ejecuta el verificador.
+
+| Ejercicio | Proyecto anclado | Requisito nuevo |
+|---|---|---|
+| `01-biblioteca-moneda` | `proyectos/01-sistema-biblioteca` | Multas expresadas en otra moneda |
+| `02-tarifas-cobertura` | `proyectos/08-motor-tarifas-envio` | Zona de entrega adicional |
+| `03-capstone-auditoria` | `proyectos/10-capstone-arquitectura` | Registro de aprobaciones |
+
+Cada directorio contiene ocho archivos con los mismos nombres: `contexto.md`, `change-request.md`, `preguntas.md`, `respuestas.md`, `pistas.md`, `decisiones.md`, `entrega.dart` y `verificar.dart`. `contexto.md` y `change-request.md` son de solo lectura; `respuestas.md` está marcado como cerrado hasta que completes las preguntas. Las pistas de `pistas.md` van de la general a la concreta y no contienen la implementación.
+
+El verificador ejecuta primero el test del proyecto original como proceso hijo. Solo si sigue en verde comprueba el nuevo comportamiento sobre `entrega.dart`, las tres preguntas y los tres apartados del ADR. Su salida no muestra respuestas ni pistas: nombra el criterio incumplido, nunca su contenido. La implementación de referencia de cada ejercicio vive en `maestria/_referencia/` y ningún verificador la importa.
+
+### Rúbrica breve de preguntas concretas
+
+Una pregunta útil nombra la decisión que falta y el contexto que la haría cambiar. Por ejemplo: «¿Qué moneda y tasa se aplican a las multas de socios extranjeros?» o «¿El importe en euros se conserva o se sustituye?». No puntúan las preguntas genéricas («¿qué debemos hacer?») ni las que ya están respondidas en `contexto.md`. El contador del verificador solo comprueba que haya tres; la calidad la evalúas tú al escribir el ADR.
+
+### Comandos
+
+Desde la raíz del repositorio:
+
+```bash
+dart run maestria/ambiguedad/01-biblioteca-moneda/verificar.dart
+dart run maestria/ambiguedad/02-tarifas-cobertura/verificar.dart
+dart run maestria/ambiguedad/03-capstone-auditoria/verificar.dart
+dart run maestria/ambiguedad/verificar.dart
+```
+
+Los tres primeros verifican un ejercicio; el último ejecuta los tres y termina con 0 solo si todos están resueltos.
