@@ -66,6 +66,7 @@
 | 8 | Domain-Driven Design Distilled — Vernon | Libro | A | 8 | \#8 | Modelo de dominio con value objects, agregados y tests |
 | 9 | Clean Architecture — Robert C. Martin | Libro | A y B | 12 | \#8 | Diagrama de capas \+ regla de dependencias verificable en la app |
 | 10 | Refactoring — Fowler | Consulta | A | 5 | \#8 | PR de refactor antes/después \+ checklist Clean Code aplicado |
+| 11 | Analisis y Diseno de Sistemas | kendall and kendall | A | 5 | \#8 | Entregar sistemas completos |
 
 **Entregable de la Fase 1 (definición de “hecho”):**
 
