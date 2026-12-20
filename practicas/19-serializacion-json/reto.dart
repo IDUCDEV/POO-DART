@@ -1,6 +1,6 @@
 // Reto 19 - Serialización JSON
 // Escribe aquí tu solución. Ejecútala con:
-// dart run practicas/19-serializacion-json/intento.dart
+// dart run practicas/19-serializacion-json/reto.dart
 //
 // Lee el enunciado en practicas/19-serializacion-json/reto.md y completa lo que se pide.
 

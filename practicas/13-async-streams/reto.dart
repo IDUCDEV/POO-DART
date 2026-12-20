@@ -1,6 +1,6 @@
 // Reto 13 - Async y Streams
 // Escribe aquí tu solución. Ejecútala con:
-// dart run practicas/13-async-streams/intento.dart
+// dart run practicas/13-async-streams/reto.dart
 //
 // Lee el enunciado en practicas/13-async-streams/reto.md y completa lo que se pide.
 

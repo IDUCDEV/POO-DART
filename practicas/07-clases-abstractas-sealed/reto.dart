@@ -1,34 +1,43 @@
 // Reto 07 - Clases abstractas avanzadas y sealed
 // Escribe aquí tu solución. Ejecútala con:
-// dart run practicas/07-clases-abstractas-sealed/intento.dart
-
+// dart run practicas/07-clases-abstractas-sealed/reto.dart
 import 'dart:math' as math;
 
 // 1) Clase abstracta Figura con nombre y area()
 abstract class Figura {
-  // TODO
+  String nombre;
+  Figura(this.nombre);
+
+  double area();
 }
 
 // 3) Interfaz implícita Dibujable
 class Dibujable {
-  dibujar() {}
-  // TODO: String dibujar()
+  String dibujar() {
+    return "Esto es un dibujo por defecto";
+  }
 }
 
 // 2) Rectangulo y Circulo
 class Rectangulo extends Figura implements Dibujable {
-  // TODO
-  @override
-  double area() => throw UnimplementedError();
+  double base;
+  double altura;
+  Rectangulo(this.altura, this.base):super("Rectangulo");
 
   @override
-  String dibujar() => throw UnimplementedError();
+  double area() => base * altura;
+
+  @override
+  String dibujar() => "Estamos dibujando un Rectangulo";
 }
 
 class Circulo extends Figura {
-  // TODO
+  // atributos
+  double radio;
+  Circulo(this.radio) : super("Circulo");
+
   @override
-  double area() => throw UnimplementedError();
+  double area() => math.pi * radio * radio;
 }
 
 // 4) Resultado sealed (éxito / error)

@@ -1,6 +1,6 @@
 // Reto 10 - Patrones de diseño (Factory, Strategy, Observer)
 // Escribe aquí tu solución. Ejecútala con:
-// dart run practicas/10-patrones-diseno/intento.dart
+// dart run practicas/10-patrones-diseno/reto.dart
 
 // 1) Factory de canales
 abstract class CanalNotificacion {

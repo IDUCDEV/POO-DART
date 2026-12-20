@@ -1,6 +1,6 @@
 // Reto 18 - Isolates y concurrencia
 // Escribe aquí tu solución. Ejecútala con:
-// dart run practicas/18-isolates-concurrencia/intento.dart
+// dart run practicas/18-isolates-concurrencia/reto.dart
 //
 // Lee el enunciado en practicas/18-isolates-concurrencia/reto.md y completa lo que se pide.
 

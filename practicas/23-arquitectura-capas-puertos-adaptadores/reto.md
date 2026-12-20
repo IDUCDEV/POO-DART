@@ -8,7 +8,7 @@ infraestructura sea sustituible sin tocar las reglas de inventario.
 ## Consigna
 
 Implementa `ServicioInventario` en
-`practicas/23-arquitectura-capas-puertos-adaptadores/entrega.dart`.
+`practicas/23-arquitectura-capas-puertos-adaptadores/reto.dart`.
 
 1. Recibe por constructor un `base.RepositorioInventario` y guárdalo en un campo privado.
 2. `registrarEntrada({sku, nombre, cantidad})`:
@@ -41,5 +41,5 @@ del diagrama del módulo.
 ## Verificación
 
 ```bash
-dart run practicas/23-arquitectura-capas-puertos-adaptadores/verificar_entrega.dart
+dart run practicas/23-arquitectura-capas-puertos-adaptadores/verificar_reto.dart
 ```

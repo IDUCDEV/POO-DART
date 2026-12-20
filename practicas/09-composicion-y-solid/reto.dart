@@ -1,6 +1,6 @@
 // Reto 09 - Composición y SOLID
 // Escribe aquí tu solución. Ejecútala con:
-// dart run practicas/09-composicion-y-solid/intento.dart
+// dart run practicas/09-composicion-y-solid/reto.dart
 
 // 1) Contrato de descuento + implementaciones
 abstract class PoliticaDescuento {

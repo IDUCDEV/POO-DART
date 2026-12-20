@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:dart_poo_lab/practicas/solucion_23_arquitectura_puertos.dart'
     as base;
 
-import 'entrega.dart' as entrega;
+import 'reto.dart' as entrega;
 
 void main() {
   final fallos = <String>[];

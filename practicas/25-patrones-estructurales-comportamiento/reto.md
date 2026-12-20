@@ -7,7 +7,7 @@ combinables y un decorador de caché que no cambia el contrato del repositorio.
 
 ## Consigna
 
-Implementa en `practicas/25-patrones-estructurales-comportamiento/entrega.dart`:
+Implementa en `practicas/25-patrones-estructurales-comportamiento/reto.dart`:
 
 1. `PedidoMayorA` que extienda `base.Especificacion<base.Pedido>` y devuelva `true`
    cuando el total del pedido supere el umbral.
@@ -40,5 +40,5 @@ Un decorador envuelve y delega; no reimplementa el almacenamiento. Para la cach�
 ## Verificación
 
 ```bash
-dart run practicas/25-patrones-estructurales-comportamiento/verificar_entrega.dart
+dart run practicas/25-patrones-estructurales-comportamiento/verificar_reto.dart
 ```

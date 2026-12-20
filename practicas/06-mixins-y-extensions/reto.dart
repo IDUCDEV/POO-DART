@@ -1,6 +1,6 @@
 // Reto 06 - Mixins y Extensions
 // Escribe aquí tu solución. Ejecútala con:
-// dart run practicas/06-mixins-y-extensions/intento.dart
+// dart run practicas/06-mixins-y-extensions/reto.dart
 
 // 1) Base con id
 class EntidadBase {

@@ -8,7 +8,7 @@ cableado se puede cambiar sin modificar el servicio.
 ## Consigna
 
 Implementa `ServicioPedidos` en
-`practicas/22-inyeccion-dependencias-composicion/entrega.dart`.
+`practicas/22-inyeccion-dependencias-composicion/reto.dart`.
 
 1. Recibe por constructor un `base.Reloj`, un `base.RepositorioPedidos` y un
    `base.Notificador`, y guárdalos en campos privados.
@@ -39,7 +39,7 @@ Mira `modules/22-inyeccion-dependencias-composicion/ejemplo.dart` y fíjate en q
 ## Verificación
 
 ```bash
-dart run practicas/22-inyeccion-dependencias-composicion/verificar_entrega.dart
+dart run practicas/22-inyeccion-dependencias-composicion/verificar_reto.dart
 ```
 
 El verificador comprueba tu entrega sin ejecutar los tests de referencia.

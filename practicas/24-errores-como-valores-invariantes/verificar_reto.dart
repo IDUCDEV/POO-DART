@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:dart_poo_lab/practicas/solucion_24_errores_invariantes.dart'
     as base;
 
-import 'entrega.dart' as entrega;
+import 'reto.dart' as entrega;
 
 void main() {
   final fallos = <String>[];

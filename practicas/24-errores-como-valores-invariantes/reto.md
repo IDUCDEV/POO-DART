@@ -7,7 +7,7 @@ que los valores de dominio siempre son válidos.
 
 ## Consigna
 
-Implementa en `practicas/24-errores-como-valores-invariantes/entrega.dart`:
+Implementa en `practicas/24-errores-como-valores-invariantes/reto.dart`:
 
 1. `Email` con constructor privado `Email._(String)` y un método estático
    `Email.parse(String)` que devuelva `base.Resultado<Email>`:
@@ -39,5 +39,5 @@ Usa `switch` sobre `base.Resultado` y no recurras a `as` ni a `!`. El módulo
 ## Verificación
 
 ```bash
-dart run practicas/24-errores-como-valores-invariantes/verificar_entrega.dart
+dart run practicas/24-errores-como-valores-invariantes/verificar_reto.dart
 ```

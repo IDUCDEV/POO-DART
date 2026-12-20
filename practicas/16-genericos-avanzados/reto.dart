@@ -1,6 +1,6 @@
 // Reto 16 - Genéricos avanzados
 // Escribe aquí tu solución. Ejecútala con:
-// dart run practicas/16-genericos-avanzados/intento.dart
+// dart run practicas/16-genericos-avanzados/reto.dart
 //
 // Lee el enunciado en practicas/16-genericos-avanzados/reto.md y completa lo que se pide.
 

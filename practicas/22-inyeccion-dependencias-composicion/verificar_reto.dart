@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:dart_poo_lab/practicas/solucion_22_di_composicion.dart' as base;
 
-import 'entrega.dart' as entrega;
+import 'reto.dart' as entrega;
 
 void main() {
   final fallos = <String>[];

@@ -47,11 +47,11 @@ dart test
 Cada práctica tiene tres piezas:
 
 1. `reto.md`: consigna y criterios de aceptación.
-2. `entrega.dart`: tu implementación. Empieza con `UnimplementedError`.
-3. `verificar_entrega.dart`: comprueba tu entrega sin tocar la suite del repositorio.
+2. `reto.dart`: tu implementación. Empieza con `UnimplementedError`.
+3. `verificar_reto.dart`: comprueba tu entrega sin tocar la suite del repositorio.
 
 ```bash
-dart run practicas/22-inyeccion-dependencias-composicion/verificar_entrega.dart
+dart run practicas/22-inyeccion-dependencias-composicion/verificar_reto.dart
 ```
 
 La `solucion.dart` y los tests de `test/practicas/` validan la solución de referencia;

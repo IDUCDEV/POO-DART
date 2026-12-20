@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:dart_poo_lab/practicas/solucion_25_patrones_estructurales.dart'
     as base;
 
-import 'entrega.dart' as entrega;
+import 'reto.dart' as entrega;
 
 void main() {
   final fallos = <String>[];

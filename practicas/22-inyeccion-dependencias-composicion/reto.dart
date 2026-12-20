@@ -1,9 +1,9 @@
 import 'package:dart_poo_lab/practicas/solucion_22_di_composicion.dart' as base;
 
-/// Entrega del reto 22.
+/// Reto 22 - Inyección de dependencias y composición
 ///
 /// Completa los TODO. Al terminar, ejecuta:
-/// `dart run practicas/22-inyeccion-dependencias-composicion/verificar_entrega.dart`
+/// `dart run practicas/22-inyeccion-dependencias-composicion/verificar_reto.dart`
 class ServicioPedidos {
   ServicioPedidos(
     base.Reloj reloj,

@@ -1,10 +1,10 @@
 import 'package:dart_poo_lab/practicas/solucion_25_patrones_estructurales.dart'
     as base;
 
-/// Entrega del reto 25.
+/// Reto 25 - Patrones estructurales y de comportamiento
 ///
 /// Completa los TODO. Al terminar, ejecuta:
-/// `dart run practicas/25-patrones-estructurales-comportamiento/verificar_entrega.dart`
+/// `dart run practicas/25-patrones-estructurales-comportamiento/verificar_reto.dart`
 class PedidoMayorA extends base.Especificacion<base.Pedido> {
   final int umbral;
 

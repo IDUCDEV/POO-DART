@@ -1,6 +1,6 @@
 // Reto 08 - Generics y Colecciones
 // Escribe aquí tu solución. Ejecútala con:
-// dart run practicas/08-generics-y-colecciones/intento.dart
+// dart run practicas/08-generics-y-colecciones/reto.dart
 
 // 1) Clase base Articulo
 class Articulo {

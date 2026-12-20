@@ -161,10 +161,10 @@ Los proyectos `07-10` se detallan en [`docs/PROYECTOS-EXTENDIDOS.md`](docs/PROYE
 1. Lee el `README.md` del módulo correspondiente en `modules/`.
 2. Abre el enunciado en `practicas/<NN-tema>/reto.md`.
 3. Revisa/ejecuta la solución de referencia en `practicas/<NN-tema>/solucion.dart` (las prácticas 06-25 incluyen solución de referencia completa y verificable).
-4. En las prácticas 22-25, implementa tu solución en `entrega.dart` y valídala con el verificador:
+4. En las prácticas 22-25, implementa tu solución en `reto.dart` y valídala con el verificador:
 
 ```bash
-dart run practicas/22-inyeccion-dependencias-composicion/verificar_entrega.dart
+dart run practicas/22-inyeccion-dependencias-composicion/verificar_reto.dart
 ```
 
 5. Ejecuta tu solución o la referencia:
@@ -214,7 +214,7 @@ dart test
 Los starters y entregas se validan con scripts que devuelven código de salida 0/1:
 
 ```bash
-dart run practicas/22-inyeccion-dependencias-composicion/verificar_entrega.dart
+dart run practicas/22-inyeccion-dependencias-composicion/verificar_reto.dart
 dart run proyectos/07-servicio-suscripciones/starter/verificar_starter.dart
 dart run maestria/deteccion/verificar.dart
 dart run maestria/ambiguedad/verificar.dart
@@ -223,7 +223,7 @@ dart run maestria/ia/verificar_checklist.dart
 dart run maestria/flutter/verificar.dart
 ```
 
-- `practicas/22-25/verificar_entrega.dart` comprueba `entrega.dart`.
+- `practicas/22-25/verificar_reto.dart` comprueba `reto.dart`.
 - `proyectos/07,08,10/starter/verificar_starter.dart` comprueba el starter del estudiante.
 - El proyecto 09 no tiene verificador: se valida con el test de contrato.
 - Los verificadores de `maestria/` comprueban detección, decisión, modelado, IA y transferencia; devuelven 0/1 y no muestran la solución.

@@ -1,10 +1,10 @@
 import 'package:dart_poo_lab/practicas/solucion_24_errores_invariantes.dart'
     as base;
 
-/// Entrega del reto 24.
+/// Reto 24 - Errores como valores e invariantes
 ///
 /// Completa los TODO. Al terminar, ejecuta:
-/// `dart run practicas/24-errores-como-valores-invariantes/verificar_entrega.dart`
+/// `dart run practicas/24-errores-como-valores-invariantes/verificar_reto.dart`
 class Email {
   final String valor;
 
