@@ -22,7 +22,7 @@ class Dibujable {
 class Rectangulo extends Figura implements Dibujable {
   double base;
   double altura;
-  Rectangulo(this.altura, this.base):super("Rectangulo");
+  Rectangulo({required this.base, required this.altura}) : super("Rectangulo");
 
   @override
   double area() => base * altura;
@@ -34,7 +34,7 @@ class Rectangulo extends Figura implements Dibujable {
 class Circulo extends Figura {
   // atributos
   double radio;
-  Circulo(this.radio) : super("Circulo");
+  Circulo({required this.radio}) : super("Circulo");
 
   @override
   double area() => math.pi * radio * radio;
@@ -46,30 +46,38 @@ sealed class ResultadoCalculo {
 }
 
 class CalculoOk extends ResultadoCalculo {
-  // TODO: figura, valor
-  const CalculoOk();
+  final String figura;
+  final double valor;
+  const CalculoOk(this.figura, this.valor);
 }
 
 class CalculoError extends ResultadoCalculo {
-  // TODO: mensaje
-  const CalculoError();
+  final String mensaje;
+  const CalculoError(this.mensaje);
 }
 
 // 5) Funciones pedidas
 ResultadoCalculo calcularAreaSegura(Figura? figura) {
-  // TODO
-  throw UnimplementedError();
+  if (figura == null) {
+    return const CalculoError('No se recibió una figura');
+  }
+  final valor = figura.area();
+  if (valor.isNaN || valor < 0) {
+    return CalculoError('Área inválida para ${figura.nombre}');
+  }
+  return CalculoOk(figura.nombre, valor);
 }
 
-String describirResultado(ResultadoCalculo resultado) {
-  // TODO: usar switch exhaustivo sobre ResultadoCalculo
-  throw UnimplementedError();
-}
+String describirResultado(ResultadoCalculo resultado) => switch (resultado) {
+      CalculoOk(figura: final f, valor: final v) =>
+        'Área de $f: ${v.toStringAsFixed(2)}',
+      CalculoError(mensaje: final m) => 'Error: $m',
+    };
 
 void main() {
   final figuras = <Figura>[
-    Rectangulo(/* base: 4, altura: 3 */),
-    Circulo(/* radio: 2 */),
+    Rectangulo(base: 4, altura: 3),
+    Circulo(radio: 2.0),
   ];
 
   for (final figura in figuras) {
